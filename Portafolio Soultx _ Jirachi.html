@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soultx | Jirachi — Editor de Video y Creador</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Space Grotesk (Estética ZZZ / Urbana), Chakra Petch (Tags/Números), Inter (Lectura) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       PALETA DE COLORES EXTRAÍDA DEL AVATAR (ZZZ / Urban Streetwear)
+       ========================================================================== */
+    :root {
+      --bg-base: #18171A;
+      --bg-elevated: #1F1E22;
+      --surface-card: #28262B;
+      --border-subtle: #3B383F;
+      --text-primary: #ECEAEF;
+      --text-secondary: #9C98A3;
+
+      /* Acento por defecto: Amarillo Avatar */
+      --accent-primary: #E8D84A;
+      --accent-hover: #F4E65C;
+      --accent-glow: rgba(232, 216, 74, 0.22);
+      --accent-contrast: #18171A;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Tipografías */
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-tech { font-family: 'Chakra Petch', sans-serif; }
+
+    /* Textura de fondo tipo halftone / cuadrícula urbana sutil */
+    .bg-urban-grid {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(rgba(236, 234, 239, 0.045) 1px, transparent 1px),
+        linear-gradient(125deg, transparent 0%, transparent 48%, rgba(255, 255, 255, 0.015) 48.2%, rgba(255, 255, 255, 0.015) 52%, transparent 52.2%);
+      background-size: 28px 28px, 100% 100%;
+    }
+
+    /* Franjas diagonales decorativas inspiradas en ZZZ */
+    .zzz-stripe-bg {
+      position: fixed;
+      top: -10%;
+      right: -6%;
+      width: 38vw;
+      height: 120vh;
+      background: repeating-linear-gradient(
+        -24deg,
+        transparent,
+        transparent 38px,
+        rgba(236, 234, 239, 0.02) 38px,
+        rgba(236, 234, 239, 0.02) 56px
+      );
+      pointer-events: none;
+      z-index: 0;
+      transition: transform 0.8s ease, opacity 0.4s ease;
+    }
+
+    .zzz-accent-bar {
+      position: fixed;
+      bottom: -80px;
+      left: -60px;
+      width: 280px;
+      height: 18px;
+      background-color: var(--accent-primary);
+      opacity: 0.16;
+      transform: rotate(-24deg);
+      pointer-events: none;
+      z-index: 0;
+      animation: pulseBar 6s ease-in-out infinite alternate;
+      transition: background-color 0.4s ease;
+    }
+
+    @keyframes pulseBar {
+      0% { transform: rotate(-24deg) translateX(0); opacity: 0.12; }
+      100% { transform: rotate(-24deg) translateX(30px); opacity: 0.24; }
+    }
+
+    /* Desactivar animaciones de fondo */
+    body.no-animations .zzz-accent-bar {
+      animation: none !important;
+      opacity: 0.1 !important;
+    }
+    body.no-animations .page-view.active {
+      animation: none !important;
+    }
+
+    /* Superficie de tarjetas urbanas */
+    .urban-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .urban-card:hover {
+      border-color: var(--accent-primary);
+      box-shadow: 0 10px 28px -12px var(--accent-glow);
+      transform: translateY(-3px);
+    }
+
+    /* Dock de navegación flotante */
+    .dock-bar {
+      background-color: rgba(31, 30, 34, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Botones de navegación activos */
+    .nav-tab {
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+    .nav-tab:hover {
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    .nav-tab.active {
+      background-color: var(--accent-primary);
+      color: var(--accent-contrast);
+      font-weight: 700;
+    }
+
+    /* Colores de acento dinámicos */
+    .text-accent { color: var(--accent-primary); }
+    .bg-accent { background-color: var(--accent-primary); }
+    .border-accent { border-color: var(--accent-primary); }
+
+    .btn-accent {
+      background-color: var(--accent-primary);
+      color: var(--accent-contrast);
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px -4px var(--accent-glow);
+    }
+
+    /* Sistema Multi-Página (SPA): Solo una vista visible a la vez */
+    .page-view {
+      display: none;
+      opacity: 0;
+    }
+    .page-view.active {
+      display: flex;
+      flex-direction: column;
+      opacity: 1;
+      animation: pageEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Selector de moneda */
+    .currency-btn.active {
+      background-color: var(--accent-primary);
+      color: var(--accent-contrast);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="bg-urban-grid flex flex-col min-h-screen">
+
+  <!-- Decoraciones geométricas de fondo -->
+  <div class="zzz-stripe-bg"></div>
+  <div class="zzz-accent-bar"></div>
+
+  <!-- ==========================================================================
+       NAVEGACIÓN DOCK FLOTANTE (Abajo en móvil, arriba en escritorio)
+       ========================================================================== -->
+  <header class="fixed bottom-4 left-1/2 -translate-x-1/2 md:bottom-auto md:top-5 z-50 w-[92%] max-w-lg">
+    <nav class="dock-bar rounded-2xl p-1.5 flex items-center justify-between gap-1" aria-label="Navegación principal">
+      
+      <button type="button" data-page="inicio" class="nav-tab active flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-tech uppercase tracking-wider">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span>Inicio</span>
+      </button>
+
+      <button type="button" data-page="precios" class="nav-tab flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-tech uppercase tracking-wider">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>Precios</span>
+      </button>
+
+      <button type="button" data-page="contacto" class="nav-tab flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-tech uppercase tracking-wider">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+        <span>Redes</span>
+      </button>
+
+      <button type="button" id="openSettingsBtn" aria-label="Abrir ajustes" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-1 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-tech uppercase tracking-wider border border-[#3B383F]">
+        <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </button>
+
+    </nav>
+  </header>
+
+  <!-- ==========================================================================
+       CONTENEDOR PRINCIPAL DE VISTAS (Solo una página visible a la vez)
+       ========================================================================== -->
+  <main class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-5 sm:px-6 pt-10 md:pt-28 pb-28 md:pb-12 flex flex-col justify-between">
+
+    <!-- ------------------------------------------------------------------------
+         PÁGINA 1: INICIO
+         ------------------------------------------------------------------------ -->
+    <section id="page-inicio" class="page-view active flex-1 justify-center items-center text-center py-8 sm:py-16">
+      <!-- Marco para el Avatar (Guarda tu imagen como avatar.png junto al index.html) -->
+      <div class="relative mb-6 group">
+        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-[#28262B] border-2 border-accent shadow-[0_0_24px_var(--accent-glow)] overflow-hidden flex items-center justify-center">
+          <img
+            src="./avatar.png"
+            alt="Avatar de Soultx Jirachi"
+            class="w-full h-full object-cover rounded-full"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          >
+          <!-- Fallback elegante en caso de que ./avatar.png aún no exista -->
+          <div class="hidden w-full h-full rounded-full bg-[#1F1E22] flex items-center justify-center">
+            <span class="font-display font-bold text-3xl text-accent tracking-tight">SJ</span>
+          </div>
+        </div>
+        <!-- Indicador de estado -->
+        <span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-accent border-2 border-[#18171A]" title="Disponible"></span>
+      </div>
+
+      <!-- Etiqueta superior estilo urbano -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#28262B] border border-[#3B383F] mb-5">
+        <span class="w-2 h-2 rounded-full bg-accent"></span>
+        <span class="font-tech text-xs font-bold uppercase tracking-[0.18em] text-[#ECEAEF]">
+          Disponible para proyectos
+        </span>
+      </div>
+
+      <!-- Identidad principal -->
+      <h1 class="font-display font-bold text-4xl sm:text-6xl md:text-7xl tracking-tight leading-none mb-4">
+        <span class="text-[#ECEAEF]">Soultx</span>
+        <span class="text-accent mx-2">/</span>
+        <span class="text-[#ECEAEF]">Jirachi</span>
+      </h1>
+
+      <!-- Franja geométrica minimalista -->
+      <div class="flex items-center justify-center gap-2 mb-6">
+        <span class="h-1 w-10 bg-accent rounded-sm"></span>
+        <span class="h-1 w-3 bg-[#8CC8E8] rounded-sm"></span>
+        <span class="h-1 w-2 bg-[#8B72BE] rounded-sm"></span>
+      </div>
+
+      <!-- Subtítulo -->
+      <p class="font-tech text-lg sm:text-2xl font-bold uppercase tracking-wider text-[#9C98A3] mb-5">
+        Editor de video &amp; Creador de contenido
+      </p>
+
+      <!-- Bienvenida y aclaración de nivel -->
+      <p class="max-w-lg text-sm sm:text-base text-[#9C98A3] leading-relaxed mb-10">
+        Bienvenido a mi portafolio. <span class="text-[#ECEAEF] font-medium">Nota:</span> no soy un editor profesional, sino un <span class="text-accent font-medium">editor avanzado</span> enfocado en darle buen ritmo, estilo y calidad a tus videos.
+      </p>
+
+      <!-- Botones CTA para cambiar de página -->
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button type="button" onclick="navigateTo('precios')" class="btn-accent px-7 py-3.5 rounded-xl font-tech text-sm sm:text-base uppercase tracking-wider">
+          Ver Precios
+        </button>
+        <button type="button" onclick="navigateTo('contacto')" class="px-7 py-3.5 rounded-xl bg-[#28262B] hover:bg-[#323036] border border-[#3B383F] hover:border-accent font-tech font-bold text-sm sm:text-base uppercase tracking-wider text-[#ECEAEF] transition">
+          Redes y Contacto
+        </button>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------
+         PÁGINA 2: PRECIOS
+         ------------------------------------------------------------------------ -->
+    <section id="page-precios" class="page-view flex-1 justify-center py-4 sm:py-8">
+      <!-- Encabezado y Toggle MXN / USD -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-6">
+        <div>
+          <span class="font-tech text-xs font-bold uppercase tracking-[0.22em] text-accent">Tarifas base</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#ECEAEF] mt-1">Precios de Edición</h2>
+        </div>
+
+        <!-- Interruptor MXN / USD -->
+        <div class="inline-flex items-center p-1 rounded-xl bg-[#1F1E22] border border-[#3B383F] self-start sm:self-auto">
+          <button type="button" data-currency="MXN" class="currency-btn active px-4 py-2 rounded-lg text-xs font-tech uppercase tracking-wider text-[#9C98A3] transition">
+            MXN ($)
+          </button>
+          <button type="button" data-currency="USD" class="currency-btn px-4 py-2 rounded-lg text-xs font-tech uppercase tracking-wider text-[#9C98A3] transition">
+            USD (~$)
+          </button>
+        </div>
+      </div>
+
+      <!-- Nota aclaratoria sobre precios (Ahora al principio, antes de las tarjetas) -->
+      <div class="mb-6 rounded-2xl bg-[#1F1E22] border border-[#3B383F] border-l-4 border-l-accent p-5 flex items-start gap-3.5">
+        <div class="text-accent shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <p class="text-xs sm:text-sm text-[#ECEAEF] leading-relaxed">
+          <span class="text-accent font-semibold">Nota importante:</span> Los precios son base y dependen de qué tanto se le agregue a la edición (efectos complejos, motion graphics, subtítulos animados, ritmo, etc.).
+        </p>
+      </div>
+
+      <!-- 3 Tarjetas de Precios -->
+      <div class="grid md:grid-cols-3 gap-5">
+        
+        <!-- Edición Corta -->
+        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-tech font-bold uppercase tracking-wider bg-[#1F1E22] text-accent border border-[#3B383F]">
+                Vertical / Corto
+              </span>
+              <span class="text-xs font-tech text-[#9C98A3]">60 SEG</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-[#ECEAEF] mb-1">Edición Corta</h3>
+            <p class="text-xs text-[#9C98A3] mb-6">Shorts, Reels o TikToks</p>
+
+            <div class="mb-6 pb-5 border-b border-[#3B383F]">
+              <span class="price-value font-display text-4xl font-bold text-[#ECEAEF]" data-mxn="$120" data-usd="~$6 - $7">$120</span>
+              <span class="price-unit font-tech text-sm font-bold text-accent ml-1" data-mxn="MXN" data-usd="USD">MXN</span>
+              <p class="price-alt text-xs text-[#9C98A3] mt-1.5" data-mxn="Aprox. $6 - $7 USD" data-usd="Base $120 MXN">Aprox. $6 - $7 USD</p>
+            </div>
+          </div>
+
+          <button type="button" onclick="navigateTo('contacto')" class="w-full py-2.5 rounded-xl bg-[#1F1E22] hover:bg-accent hover:text-[#18171A] border border-[#3B383F] hover:border-transparent font-tech text-xs font-bold uppercase tracking-wider text-[#ECEAEF] transition">
+            Cotizar ahora →
+          </button>
+        </div>
+
+        <!-- Edición Media -->
+        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-tech font-bold uppercase tracking-wider bg-[#1F1E22] text-[#8CC8E8] border border-[#3B383F]">
+                Estándar YT
+              </span>
+              <span class="text-xs font-tech text-[#9C98A3]">3 - 5 MIN</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-[#ECEAEF] mb-1">Edición Media</h3>
+            <p class="text-xs text-[#9C98A3] mb-6">3 a 5 minutos</p>
+
+            <div class="mb-6 pb-5 border-b border-[#3B383F]">
+              <span class="price-value font-display text-4xl font-bold text-[#ECEAEF]" data-mxn="$270" data-usd="~$14 - $15">$270</span>
+              <span class="price-unit font-tech text-sm font-bold text-accent ml-1" data-mxn="MXN" data-usd="USD">MXN</span>
+              <p class="price-alt text-xs text-[#9C98A3] mt-1.5" data-mxn="Aprox. $14 - $15 USD" data-usd="Base $270 MXN">Aprox. $14 - $15 USD</p>
+            </div>
+          </div>
+
+          <button type="button" onclick="navigateTo('contacto')" class="w-full py-2.5 rounded-xl bg-[#1F1E22] hover:bg-accent hover:text-[#18171A] border border-[#3B383F] hover:border-transparent font-tech text-xs font-bold uppercase tracking-wider text-[#ECEAEF] transition">
+            Cotizar ahora →
+          </button>
+        </div>
+
+        <!-- Edición Larga -->
+        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-tech font-bold uppercase tracking-wider bg-[#1F1E22] text-[#8B72BE] border border-[#3B383F]">
+                Completo
+              </span>
+              <span class="text-xs font-tech text-[#9C98A3]">6 - 10 MIN</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-[#ECEAEF] mb-1">Edición Larga</h3>
+            <p class="text-xs text-[#9C98A3] mb-6">6 a 10 minutos</p>
+
+            <div class="mb-6 pb-5 border-b border-[#3B383F]">
+              <span class="price-value font-display text-4xl font-bold text-[#ECEAEF]" data-mxn="$500" data-usd="~$25 - $27">$500</span>
+              <span class="price-unit font-tech text-sm font-bold text-accent ml-1" data-mxn="MXN" data-usd="USD">MXN</span>
+              <p class="price-alt text-xs text-[#9C98A3] mt-1.5" data-mxn="Aprox. $25 - $27 USD" data-usd="Base $500 MXN">Aprox. $25 - $27 USD</p>
+            </div>
+          </div>
+
+          <button type="button" onclick="navigateTo('contacto')" class="w-full py-2.5 rounded-xl bg-[#1F1E22] hover:bg-accent hover:text-[#18171A] border border-[#3B383F] hover:border-transparent font-tech text-xs font-bold uppercase tracking-wider text-[#ECEAEF] transition">
+            Cotizar ahora →
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------
+         PÁGINA 3: REDES Y CONTACTO
+         ------------------------------------------------------------------------ -->
+    <section id="page-contacto" class="page-view flex-1 justify-center py-4 sm:py-8">
+      <div class="mb-6">
+        <span class="font-tech text-xs font-bold uppercase tracking-[0.22em] text-accent">Canales oficiales</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#ECEAEF] mt-1">Redes y Contacto</h2>
+        <p class="text-xs sm:text-sm text-[#9C98A3] mt-2">
+          Escríbeme o mira mi contenido en cualquiera de mis plataformas. Todo el trato se mantiene de forma anónima bajo <span class="text-[#ECEAEF] font-medium">Soultx | Jirachi</span>.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5">
+
+        <!-- TikTok -->
+        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-[#1F1E22] border border-[#3B383F] flex items-center justify-center text-accent shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-display text-lg font-bold text-[#ECEAEF]">TikTok</h3>
+              <p class="text-xs font-tech text-[#9C98A3] truncate">@soultx</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <a href="https://www.tiktok.com/@soultx" target="_blank" rel="noopener noreferrer" class="btn-accent flex-1 text-center py-2.5 px-4 rounded-xl font-tech text-xs uppercase tracking-wider">
+              Abrir TikTok
+            </a>
+            <button type="button" onclick="copyText('https://www.tiktok.com/@soultx', 'Enlace de TikTok copiado')" class="py-2.5 px-4 rounded-xl bg-[#1F1E22] hover:bg-[#323036] border border-[#3B383F] hover:border-accent font-tech text-xs font-bold uppercase tracking-wider text-[#ECEAEF] transition">
+              Copiar
+            </button>
+          </div>
+        </div>
+
+        <!-- Instagram -->
+        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-[#1F1E22] border border-[#3B383F] flex items-center justify-center text-[#8CC8E8] shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-display text-lg font-bold text-[#ECEAEF]">Instagram</h3>
+              <p class="text-xs font-tech text-[#9C98A3] truncate">@soultx_jirachi</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <a href="https://www.instagram.com/soultx_jirachi?lqvp=ODVtbjVmenl0bXU3" target="_blank" rel="noopener noreferrer" class="btn-accent flex-1 text-center py-2.5 px-4 rounded-xl font-tech text-xs uppercase tracking-wider">
+              Abrir Instagram
+            </a>
+            <button type="button" onclick="copyText('https://www.instagram.com/soultx_jirachi?lqvp=ODVtbjVmenl0bXU3', 'Enlace de Instagram copiado')" class="py-2.5 px-4 rounded-xl bg-[#1F1E22] hover:bg-[#323036] border border-[#3B383F] hover:border-accent font-tech text-xs font-bold uppercase tracking-wider text-[#ECEAEF] transition">
+              Copiar
+            </button>
+          </div>
+        </div>
+
+        <!-- YouTube -->
+        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-[#1F1E22] border border-[#3B383F] flex items-center justify-center text-[#8B72BE] shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-display text-lg font-bold text-[#ECEAEF]">YouTube</h3>
+              <p class="text-xs font-tech text-[#9C98A3] truncate">@soultxgd</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <a href="https://youtube.com/@soultxgd?si=fyD3SdhHBRj90sjM" target="_blank" rel="noopener noreferrer" class="btn-accent flex-1 text-center py-2.5 px-4 rounded-xl font-tech text-xs uppercase tracking-wider">
+              Abrir YouTube
+            </a>
+            <button type="button" onclick="copyText('https://youtube.com/@soultxgd?si=fyD3SdhHBRj90sjM', 'Enlace de YouTube copiado')" class="py-2.5 px-4 rounded-xl bg-[#1F1E22] hover:bg-[#323036] border border-[#3B383F] hover:border-accent font-tech text-xs font-bold uppercase tracking-wider text-[#ECEAEF] transition">
+              Copiar
+            </button>
+          </div>
+        </div>
+
+        <!-- Gmail -->
+        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-[#1F1E22] border border-[#3B383F] flex items-center justify-center text-accent shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-display text-lg font-bold text-[#ECEAEF]">Gmail</h3>
+              <p class="text-xs font-tech text-[#9C98A3] truncate">soultxcontacto@gmail.com</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <a href="mailto:soultxcontacto@gmail.com" target="_blank" rel="noopener noreferrer" class="btn-accent flex-1 text-center py-2.5 px-4 rounded-xl font-tech text-xs uppercase tracking-wider">
+              Enviar Correo
+            </a>
+            <button type="button" onclick="copyText('soultxcontacto@gmail.com', 'Correo copiado al portapapeles')" class="py-2.5 px-4 rounded-xl bg-[#1F1E22] hover:bg-[#323036] border border-[#3B383F] hover:border-accent font-tech text-xs font-bold uppercase tracking-wider text-[#ECEAEF] transition">
+              Copiar
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer Minimalista -->
+    <footer class="text-center text-xs font-tech tracking-wider text-[#9C98A3] pt-10 pb-2">
+      © 2026 Soultx Jirachi
+    </footer>
+
+  </main>
+
+  <!-- ==========================================================================
+       MODAL DE AJUSTES (Acentos del Avatar y Animaciones)
+       ========================================================================== -->
+  <div id="settingsModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-[#28262B] border border-[#3B383F] p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-display text-lg font-bold text-[#ECEAEF]">Ajustes</h3>
+        <button type="button" id="closeSettingsBtn" aria-label="Cerrar ajustes" class="p-1.5 rounded-lg hover:bg-[#1F1E22] text-[#9C98A3] hover:text-[#ECEAEF] transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Selector de Color de Acento (Paleta del Avatar) -->
+      <div class="mb-6">
+        <p class="font-tech text-xs font-bold uppercase tracking-wider text-[#9C98A3] mb-3">Color de acento</p>
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" onclick="setTheme('#E8D84A', '#F4E65C', 'rgba(232, 216, 74, 0.25)', '#18171A', 'Amarillo Avatar')" class="p-2.5 rounded-xl bg-[#1F1E22] hover:bg-[#323036] border border-[#3B383F] flex flex-col items-center gap-1.5 transition">
+            <span class="w-6 h-6 rounded-full bg-[#E8D84A]"></span>
+            <span class="text-[11px] font-medium text-[#ECEAEF]">Amarillo</span>
+          </button>
+          <button type="button" onclick="setTheme('#8CC8E8', '#A8D8F0', 'rgba(140, 200, 232, 0.25)', '#18171A', 'Azul Ojos')" class="p-2.5 rounded-xl bg-[#1F1E22] hover:bg-[#323036] border border-[#3B383F] flex flex-col items-center gap-1.5 transition">
+            <span class="w-6 h-6 rounded-full bg-[#8CC8E8]"></span>
+            <span class="text-[11px] font-medium text-[#ECEAEF]">Azul</span>
+          </button>
+          <button type="button" onclick="setTheme('#8B72BE', '#A48BD4', 'rgba(139, 114, 190, 0.28)', '#ECEAEF', 'Violeta Choker')" class="p-2.5 rounded-xl bg-[#1F1E22] hover:bg-[#323036] border border-[#3B383F] flex flex-col items-center gap-1.5 transition">
+            <span class="w-6 h-6 rounded-full bg-[#8B72BE]"></span>
+            <span class="text-[11px] font-medium text-[#ECEAEF]">Violeta</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interruptor de Animaciones -->
+      <div class="flex items-center justify-between pt-4 border-t border-[#3B383F]">
+        <div>
+          <p class="text-sm font-medium text-[#ECEAEF]">Animaciones</p>
+          <p class="text-xs text-[#9C98A3]">Franjas y transiciones</p>
+        </div>
+        <button type="button" id="toggleAnimBtn" onclick="toggleAnimations()" class="w-12 h-6 rounded-full bg-accent relative transition p-1">
+          <span id="toggleAnimDot" class="block w-4 h-4 rounded-full bg-[#18171A] transition-transform translate-x-6"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de Toast -->
+  <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
+    <div class="dock-bar px-5 py-2.5 rounded-xl border border-accent text-xs sm:text-sm font-medium text-[#ECEAEF] shadow-xl flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-accent"></span>
+      <span id="toastMessage">Notificación</span>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: Navegación Multi-Página, Moneda MXN/USD, Ajustes y Toast
+       ========================================================================== -->
+  <script>
+    // 1. Navegación SPA (Solo una página activa a la vez)
+    function navigateTo(pageId) {
+      const views = document.querySelectorAll('.page-view');
+      const tabs = document.querySelectorAll('.nav-tab[data-page]');
+
+      views.forEach(view => {
+        if (view.id === 'page-' + pageId) {
+          view.classList.add('active');
+        } else {
+          view.classList.remove('active');
+        }
+      });
+
+      tabs.forEach(tab => {
+        if (tab.getAttribute('data-page') === pageId) {
+          tab.classList.add('active');
+        } else {
+          tab.classList.remove('active');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-tab[data-page]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        navigateTo(tab.getAttribute('data-page'));
+      });
+    });
+
+    // 2. Notificación Toast (Sin usar alert())
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // 3. Copiar al portapapeles de forma compatible
+    function copyText(text, successMsg) {
+      const input = document.createElement('input');
+      input.value = text;
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Copiado: ' + text);
+      }
+      document.body.removeChild(input);
+    }
+
+    // 4. Selector de Moneda (MXN / USD)
+    const currencyButtons = document.querySelectorAll('.currency-btn');
+    const priceValues = document.querySelectorAll('.price-value');
+    const priceUnits = document.querySelectorAll('.price-unit');
+    const priceAlts = document.querySelectorAll('.price-alt');
+
+    currencyButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currencyButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selected = btn.getAttribute('data-currency');
+        const key = selected === 'MXN' ? 'data-mxn' : 'data-usd';
+
+        priceValues.forEach(el => { el.textContent = el.getAttribute(key); });
+        priceUnits.forEach(el => { el.textContent = el.getAttribute(key); });
+        priceAlts.forEach(el => { el.textContent = el.getAttribute(key); });
+
+        showToast(`Mostrando precios en ${selected}`);
+      });
+    });
+
+    // 5. Modal de Ajustes
+    const settingsModal = document.getElementById('settingsModal');
+    const openSettingsBtn = document.getElementById('openSettingsBtn');
+    const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+
+    openSettingsBtn.addEventListener('click', () => {
+      settingsModal.classList.remove('hidden');
+      settingsModal.classList.add('flex');
+    });
+
+    closeSettingsBtn.addEventListener('click', () => {
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+    });
+
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+      }
+    });
+
+    // 6. Cambiar Acento del Avatar
+    function setTheme(primary, hover, glow, contrast, label) {
+      document.documentElement.style.setProperty('--accent-primary', primary);
+      document.documentElement.style.setProperty('--accent-hover', hover);
+      document.documentElement.style.setProperty('--accent-glow', glow);
+      document.documentElement.style.setProperty('--accent-contrast', contrast);
+      showToast(`Acento: ${label}`);
+    }
+
+    // 7. Activar / Desactivar Animaciones
+    let animationsEnabled = true;
+    function toggleAnimations() {
+      animationsEnabled = !animationsEnabled;
+      const btn = document.getElementById('toggleAnimBtn');
+      const dot = document.getElementById('toggleAnimDot');
+
+      if (animationsEnabled) {
+        document.body.classList.remove('no-animations');
+        btn.classList.add('bg-accent');
+        btn.classList.remove('bg-[#3B383F]');
+        dot.classList.add('translate-x-6');
+        showToast('Animaciones activadas');
+      } else {
+        document.body.classList.add('no-animations');
+        btn.classList.remove('bg-accent');
+        btn.classList.add('bg-[#3B383F]');
+        dot.classList.remove('translate-x-6');
+        showToast('Animaciones desactivadas');
+      }
+    }
+  </script>
+</body>
+</html>
