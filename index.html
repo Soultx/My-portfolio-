@@ -14,9 +14,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* ==========================================================================
-       PALETA DE COLORES EXTRAÍDA DEL AVATAR (ZZZ / Urban Streetwear)
-       ========================================================================== */
     :root {
       --bg-base: #18171A;
       --bg-elevated: #1F1E22;
@@ -25,16 +22,13 @@
       --text-primary: #ECEAEF;
       --text-secondary: #9C98A3;
 
-      /* Acento por defecto: Amarillo Avatar */
       --accent-primary: #E8D84A;
       --accent-hover: #F4E65C;
       --accent-glow: rgba(232, 216, 74, 0.22);
       --accent-contrast: #18171A;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       background-color: var(--bg-base);
@@ -44,11 +38,9 @@
       min-height: 100vh;
     }
 
-    /* Tipografías */
     .font-display { font-family: 'Space Grotesk', sans-serif; }
     .font-tech { font-family: 'Chakra Petch', sans-serif; }
 
-    /* Textura de fondo tipo halftone / cuadrícula urbana sutil */
     .bg-urban-grid {
       background-color: var(--bg-base);
       background-image:
@@ -57,7 +49,6 @@
       background-size: 28px 28px, 100% 100%;
     }
 
-    /* Franjas diagonales decorativas inspiradas en ZZZ */
     .zzz-stripe-bg {
       position: fixed;
       top: -10%;
@@ -96,7 +87,6 @@
       100% { transform: rotate(-24deg) translateX(30px); opacity: 0.24; }
     }
 
-    /* Desactivar animaciones de fondo */
     body.no-animations .zzz-accent-bar {
       animation: none !important;
       opacity: 0.1 !important;
@@ -105,7 +95,6 @@
       animation: none !important;
     }
 
-    /* Superficie de tarjetas urbanas */
     .urban-card {
       background-color: var(--surface-card);
       border: 1px solid var(--border-subtle);
@@ -117,7 +106,6 @@
       transform: translateY(-3px);
     }
 
-    /* Dock de navegación flotante */
     .dock-bar {
       background-color: rgba(31, 30, 34, 0.92);
       backdrop-filter: blur(16px);
@@ -126,7 +114,6 @@
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
     }
 
-    /* Botones de navegación activos */
     .nav-tab {
       color: var(--text-secondary);
       transition: all 0.2s ease;
@@ -141,7 +128,6 @@
       font-weight: 700;
     }
 
-    /* Colores de acento dinámicos */
     .text-accent { color: var(--accent-primary); }
     .bg-accent { background-color: var(--accent-primary); }
     .border-accent { border-color: var(--accent-primary); }
@@ -158,7 +144,6 @@
       box-shadow: 0 6px 20px -4px var(--accent-glow);
     }
 
-    /* Sistema Multi-Página (SPA): Solo una vista visible a la vez */
     .page-view {
       display: none;
       opacity: 0;
@@ -171,17 +156,10 @@
     }
 
     @keyframes pageEnter {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Selector de moneda */
     .currency-btn.active {
       background-color: var(--accent-primary);
       color: var(--accent-contrast);
@@ -191,16 +169,12 @@
 </head>
 <body class="bg-urban-grid flex flex-col min-h-screen">
 
-  <!-- Decoraciones geométricas de fondo -->
   <div class="zzz-stripe-bg"></div>
   <div class="zzz-accent-bar"></div>
 
-  <!-- ==========================================================================
-       NAVEGACIÓN DOCK FLOTANTE (Fija arriba en todas las pantallas)
-       ========================================================================== -->
+  <!-- NAVEGACIÓN DOCK FLOTANTE -->
   <header class="fixed top-4 md:top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-lg">
     <nav class="dock-bar rounded-2xl p-1.5 flex items-center justify-between gap-1" aria-label="Navegación principal">
-      
       <button type="button" data-page="inicio" class="nav-tab active flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-tech uppercase tracking-wider">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
         <span>Inicio</span>
@@ -219,20 +193,14 @@
       <button type="button" id="openSettingsBtn" aria-label="Abrir ajustes" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-1 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-tech uppercase tracking-wider border border-[#3B383F]">
         <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
       </button>
-
     </nav>
   </header>
 
-  <!-- ==========================================================================
-       CONTENEDOR PRINCIPAL DE VISTAS (Solo una página visible a la vez)
-       ========================================================================== -->
+  <!-- CONTENEDOR PRINCIPAL -->
   <main class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-5 sm:px-6 pt-24 md:pt-28 pb-12 flex flex-col justify-between">
 
-    <!-- ------------------------------------------------------------------------
-         PÁGINA 1: INICIO
-         ------------------------------------------------------------------------ -->
+    <!-- PÁGINA 1: INICIO -->
     <section id="page-inicio" class="page-view active flex-1 justify-center items-center text-center py-8 sm:py-16">
-      <!-- Marco para el Avatar (Guarda tu imagen como avatar.png junto al index.html) -->
       <div class="relative mb-6 group">
         <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-[#28262B] border-2 border-accent shadow-[0_0_24px_var(--accent-glow)] overflow-hidden flex items-center justify-center">
           <img
@@ -241,16 +209,13 @@
             class="w-full h-full object-cover rounded-full"
             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
           >
-          <!-- Fallback elegante en caso de que ./avatar.png aún no exista -->
           <div class="hidden w-full h-full rounded-full bg-[#1F1E22] flex items-center justify-center">
             <span class="font-display font-bold text-3xl text-accent tracking-tight">SJ</span>
           </div>
         </div>
-        <!-- Indicador de estado -->
         <span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-accent border-2 border-[#18171A]" title="Disponible"></span>
       </div>
 
-      <!-- Etiqueta superior estilo urbano -->
       <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#28262B] border border-[#3B383F] mb-5">
         <span class="w-2 h-2 rounded-full bg-accent"></span>
         <span class="font-tech text-xs font-bold uppercase tracking-[0.18em] text-[#ECEAEF]">
@@ -258,31 +223,26 @@
         </span>
       </div>
 
-      <!-- Identidad principal -->
       <h1 class="font-display font-bold text-4xl sm:text-6xl md:text-7xl tracking-tight leading-none mb-4">
         <span class="text-[#ECEAEF]">Soultx</span>
         <span class="text-accent mx-2">/</span>
         <span class="text-[#ECEAEF]">Jirachi</span>
       </h1>
 
-      <!-- Franja geométrica minimalista -->
       <div class="flex items-center justify-center gap-2 mb-6">
         <span class="h-1 w-10 bg-accent rounded-sm"></span>
         <span class="h-1 w-3 bg-[#8CC8E8] rounded-sm"></span>
         <span class="h-1 w-2 bg-[#8B72BE] rounded-sm"></span>
       </div>
 
-      <!-- Subtítulo -->
       <p class="font-tech text-lg sm:text-2xl font-bold uppercase tracking-wider text-[#9C98A3] mb-5">
         Editor de video &amp; Creador de contenido
       </p>
 
-      <!-- Bienvenida y aclaración de nivel -->
       <p class="max-w-lg text-sm sm:text-base text-[#9C98A3] leading-relaxed mb-10">
         Bienvenido a mi portafolio. <span class="text-[#ECEAEF] font-medium">Nota:</span> no soy un editor profesional, sino un <span class="text-accent font-medium">editor avanzado</span> enfocado en darle buen ritmo, estilo y calidad a tus videos.
       </p>
 
-      <!-- Botones CTA para cambiar de página -->
       <div class="flex flex-wrap items-center justify-center gap-4">
         <button type="button" onclick="navigateTo('precios')" class="btn-accent px-7 py-3.5 rounded-xl font-tech text-sm sm:text-base uppercase tracking-wider">
           Ver Precios
@@ -293,18 +253,14 @@
       </div>
     </section>
 
-    <!-- ------------------------------------------------------------------------
-         PÁGINA 2: PRECIOS
-         ------------------------------------------------------------------------ -->
+    <!-- PÁGINA 2: PRECIOS -->
     <section id="page-precios" class="page-view flex-1 justify-center py-4 sm:py-8">
-      <!-- Encabezado y Toggle MXN / USD -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-6">
         <div>
           <span class="font-tech text-xs font-bold uppercase tracking-[0.22em] text-accent">Tarifas base</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#ECEAEF] mt-1">Precios de Edición</h2>
         </div>
 
-        <!-- Interruptor MXN / USD -->
         <div class="inline-flex items-center p-1 rounded-xl bg-[#1F1E22] border border-[#3B383F] self-start sm:self-auto">
           <button type="button" data-currency="MXN" class="currency-btn active px-4 py-2 rounded-lg text-xs font-tech uppercase tracking-wider text-[#9C98A3] transition">
             MXN ($)
@@ -315,7 +271,7 @@
         </div>
       </div>
 
-      <!-- Nota aclaratoria sobre precios (Ahora al principio, antes de las tarjetas) -->
+      <!-- Nota aclaratoria sobre precios -->
       <div class="mb-6 rounded-2xl bg-[#1F1E22] border border-[#3B383F] border-l-4 border-l-accent p-5 flex items-start gap-3.5">
         <div class="text-accent shrink-0 mt-0.5">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -327,7 +283,6 @@
 
       <!-- 3 Tarjetas de Precios -->
       <div class="grid md:grid-cols-3 gap-5">
-        
         <!-- Edición Corta -->
         <div class="urban-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
@@ -344,6 +299,7 @@
               <span class="price-value font-display text-4xl font-bold text-[#ECEAEF]" data-mxn="$120" data-usd="~$6 - $7">$120</span>
               <span class="price-unit font-tech text-sm font-bold text-accent ml-1" data-mxn="MXN" data-usd="USD">MXN</span>
               <p class="price-alt text-xs text-[#9C98A3] mt-1.5" data-mxn="Aprox. $6 - $7 USD" data-usd="Base $120 MXN">Aprox. $6 - $7 USD</p>
+              <p class="text-[11px] font-tech text-accent/90 mt-2">Pago principal: Tarjetas de regalo</p>
             </div>
           </div>
 
@@ -368,6 +324,7 @@
               <span class="price-value font-display text-4xl font-bold text-[#ECEAEF]" data-mxn="$270" data-usd="~$14 - $15">$270</span>
               <span class="price-unit font-tech text-sm font-bold text-accent ml-1" data-mxn="MXN" data-usd="USD">MXN</span>
               <p class="price-alt text-xs text-[#9C98A3] mt-1.5" data-mxn="Aprox. $14 - $15 USD" data-usd="Base $270 MXN">Aprox. $14 - $15 USD</p>
+              <p class="text-[11px] font-tech text-accent/90 mt-2">Pago principal: Tarjetas de regalo</p>
             </div>
           </div>
 
@@ -392,6 +349,7 @@
               <span class="price-value font-display text-4xl font-bold text-[#ECEAEF]" data-mxn="$500" data-usd="~$25 - $27">$500</span>
               <span class="price-unit font-tech text-sm font-bold text-accent ml-1" data-mxn="MXN" data-usd="USD">MXN</span>
               <p class="price-alt text-xs text-[#9C98A3] mt-1.5" data-mxn="Aprox. $25 - $27 USD" data-usd="Base $500 MXN">Aprox. $25 - $27 USD</p>
+              <p class="text-[11px] font-tech text-accent/90 mt-2">Pago principal: Tarjetas de regalo</p>
             </div>
           </div>
 
@@ -399,13 +357,65 @@
             Cotizar ahora →
           </button>
         </div>
+      </div>
 
+      <!-- FORMAS DE PAGO -->
+      <div class="mt-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="font-tech text-xs font-bold uppercase tracking-[0.22em] text-accent">Métodos aceptados</span>
+            <h3 class="font-display text-2xl font-bold text-[#ECEAEF]">Formas de Pago</h3>
+          </div>
+          <span class="text-xs font-tech text-[#9C98A3] uppercase tracking-wider">Fase de prueba · Tarjetas primero</span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <!-- Tarjetas de regalo (Activa) -->
+          <div class="urban-card rounded-2xl p-6 border-accent/70">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#1F1E22] border border-accent/50 flex items-center justify-center text-accent shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+                </div>
+                <div>
+                  <h4 class="font-display text-lg font-bold text-[#ECEAEF]">Tarjetas de Regalo</h4>
+                  <p class="text-xs text-[#9C98A3]">Google Play y otras plataformas</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-md text-[10px] font-tech font-bold uppercase tracking-wider bg-accent text-[#18171A]">
+                Activa
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#9C98A3] leading-relaxed">
+              Método principal por ahora. Antes de comprar el código, escríbeme para confirmar la plataforma exacta, región y monto equivalente a tu cotización.
+            </p>
+          </div>
+
+          <!-- Tarjeta de crédito (Opcional / Pendiente) -->
+          <div class="urban-card rounded-2xl p-6 opacity-90">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#1F1E22] border border-[#3B383F] flex items-center justify-center text-[#8CC8E8] shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                </div>
+                <div>
+                  <h4 class="font-display text-lg font-bold text-[#ECEAEF]">Tarjeta de Crédito</h4>
+                  <p class="text-xs text-[#9C98A3]">Opción secundaria por confirmar</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-md text-[10px] font-tech font-bold uppercase tracking-wider bg-[#1F1E22] text-[#8CC8E8] border border-[#3B383F]">
+                Próximamente
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#9C98A3] leading-relaxed">
+              Aún no está habilitada de forma fija. Si la necesitas, pregúntame primero por DM o correo para ver si se puede gestionar de forma excepcional.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ------------------------------------------------------------------------
-         PÁGINA 3: REDES Y CONTACTO
-         ------------------------------------------------------------------------ -->
+    <!-- PÁGINA 3: REDES Y CONTACTO -->
     <section id="page-contacto" class="page-view flex-1 justify-center py-4 sm:py-8">
       <div class="mb-6">
         <span class="font-tech text-xs font-bold uppercase tracking-[0.22em] text-accent">Canales oficiales</span>
@@ -416,7 +426,6 @@
       </div>
 
       <div class="grid sm:grid-cols-2 gap-5">
-
         <!-- TikTok -->
         <div class="urban-card rounded-2xl p-6 flex flex-col justify-between gap-5">
           <div class="flex items-center gap-4">
@@ -511,20 +520,15 @@
             </button>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- Footer Minimalista -->
     <footer class="text-center text-xs font-tech tracking-wider text-[#9C98A3] pt-10 pb-2">
       © 2026 Soultx Jirachi
     </footer>
-
   </main>
 
-  <!-- ==========================================================================
-       MODAL DE AJUSTES (Acentos del Avatar y Animaciones)
-       ========================================================================== -->
+  <!-- MODAL DE AJUSTES -->
   <div id="settingsModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
     <div class="w-full max-w-sm rounded-2xl bg-[#28262B] border border-[#3B383F] p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-5">
@@ -534,7 +538,6 @@
         </button>
       </div>
 
-      <!-- Selector de Color de Acento (Paleta del Avatar) -->
       <div class="mb-6">
         <p class="font-tech text-xs font-bold uppercase tracking-wider text-[#9C98A3] mb-3">Color de acento</p>
         <div class="grid grid-cols-3 gap-2.5">
@@ -553,7 +556,6 @@
         </div>
       </div>
 
-      <!-- Interruptor de Animaciones -->
       <div class="flex items-center justify-between pt-4 border-t border-[#3B383F]">
         <div>
           <p class="text-sm font-medium text-[#ECEAEF]">Animaciones</p>
@@ -566,7 +568,7 @@
     </div>
   </div>
 
-  <!-- Contenedor de Toast -->
+  <!-- TOAST -->
   <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
     <div class="dock-bar px-5 py-2.5 rounded-xl border border-accent text-xs sm:text-sm font-medium text-[#ECEAEF] shadow-xl flex items-center gap-2">
       <span class="w-2 h-2 rounded-full bg-accent"></span>
@@ -574,41 +576,21 @@
     </div>
   </div>
 
-  <!-- ==========================================================================
-       JAVASCRIPT: Navegación Multi-Página, Moneda MXN/USD, Ajustes y Toast
-       ========================================================================== -->
   <script>
-    // 1. Navegación SPA (Solo una página activa a la vez)
     function navigateTo(pageId) {
       const views = document.querySelectorAll('.page-view');
       const tabs = document.querySelectorAll('.nav-tab[data-page]');
 
-      views.forEach(view => {
-        if (view.id === 'page-' + pageId) {
-          view.classList.add('active');
-        } else {
-          view.classList.remove('active');
-        }
-      });
-
-      tabs.forEach(tab => {
-        if (tab.getAttribute('data-page') === pageId) {
-          tab.classList.add('active');
-        } else {
-          tab.classList.remove('active');
-        }
-      });
+      views.forEach(view => view.classList.toggle('active', view.id === 'page-' + pageId));
+      tabs.forEach(tab => tab.classList.toggle('active', tab.getAttribute('data-page') === pageId));
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     document.querySelectorAll('.nav-tab[data-page]').forEach(tab => {
-      tab.addEventListener('click', () => {
-        navigateTo(tab.getAttribute('data-page'));
-      });
+      tab.addEventListener('click', () => navigateTo(tab.getAttribute('data-page')));
     });
 
-    // 2. Notificación Toast (Sin usar alert())
     let toastTimeout;
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -624,7 +606,6 @@
       }, 2600);
     }
 
-    // 3. Copiar al portapapeles de forma compatible
     function copyText(text, successMsg) {
       const input = document.createElement('input');
       input.value = text;
@@ -639,7 +620,6 @@
       document.body.removeChild(input);
     }
 
-    // 4. Selector de Moneda (MXN / USD)
     const currencyButtons = document.querySelectorAll('.currency-btn');
     const priceValues = document.querySelectorAll('.price-value');
     const priceUnits = document.querySelectorAll('.price-unit');
@@ -661,7 +641,6 @@
       });
     });
 
-    // 5. Modal de Ajustes
     const settingsModal = document.getElementById('settingsModal');
     const openSettingsBtn = document.getElementById('openSettingsBtn');
     const closeSettingsBtn = document.getElementById('closeSettingsBtn');
@@ -683,7 +662,6 @@
       }
     });
 
-    // 6. Cambiar Acento del Avatar
     function setTheme(primary, hover, glow, contrast, label) {
       document.documentElement.style.setProperty('--accent-primary', primary);
       document.documentElement.style.setProperty('--accent-hover', hover);
@@ -692,7 +670,6 @@
       showToast(`Acento: ${label}`);
     }
 
-    // 7. Activar / Desactivar Animaciones
     let animationsEnabled = true;
     function toggleAnimations() {
       animationsEnabled = !animationsEnabled;
