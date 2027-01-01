@@ -9,21 +9,21 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-base: #0D0B14;
-      --bg-elevated: #151221;
-      --surface-card: #1C182C;
-      --border-subtle: #332B4D;
-      --text-primary: #F5F3FA;
-      --text-secondary: #A69FC2;
+      --bg-base: #06070D;
+      --bg-elevated: #0E101A;
+      --surface-card: #141724;
+      --border-subtle: #2C3047;
+      --text-primary: #F6F3F0;
+      --text-secondary: #A4A8BD;
 
-      --accent-primary: #F5E642;
+      --accent-primary: #F5E050;
       --accent-hover: #FFF25C;
-      --accent-glow: rgba(245, 230, 66, 0.34);
-      --accent-contrast: #0D0B14;
+      --accent-glow: rgba(245, 224, 80, 0.34);
+      --accent-contrast: #06070D;
     }
 
     * { box-sizing: border-box; }
@@ -31,19 +31,19 @@
     body {
       background-color: var(--bg-base);
       color: var(--text-primary);
-      font-family: 'Inter', sans-serif;
+      font-family: 'Outfit', sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    .font-display { font-family: 'Space Grotesk', sans-serif; }
-    .font-tech { font-family: 'Chakra Petch', sans-serif; }
+    .font-display { font-family: 'Sora', sans-serif; font-weight: 800; letter-spacing: -.03em; }
+    .font-tech { font-family: 'Outfit', sans-serif; }
 
     .bg-urban-grid {
       background-color: var(--bg-base);
       background-image:
         radial-gradient(rgba(245, 243, 250, 0.06) 1px, transparent 1px),
-        linear-gradient(125deg, transparent 0%, transparent 48%, rgba(124, 242, 255, 0.03) 49%, rgba(255, 79, 216, 0.03) 51%, transparent 52%);
+        linear-gradient(125deg, transparent 0%, transparent 48%, rgba(185, 181, 184, 0.03) 49%, rgba(255, 122, 200, 0.03) 51%, transparent 52%);
       background-size: 28px 28px, 100% 100%;
     }
 
@@ -77,7 +77,7 @@
       height: 380px;
       bottom: -120px;
       right: -90px;
-      background: #4CE8FF;
+      background: #5CE1E6;
       opacity: 0.16;
       animation: orbFloatB 18s ease-in-out infinite alternate;
     }
@@ -87,7 +87,7 @@
       height: 260px;
       top: 42%;
       right: 12%;
-      background: #FF4FD8;
+      background: #FF7AC8;
       opacity: 0.12;
       animation: orbFloatC 16s ease-in-out infinite alternate;
     }
@@ -137,10 +137,10 @@
       animation: particleRise 12s linear infinite;
     }
     .bg-particle:nth-child(1) { left: 12%; bottom: -20px; animation-duration: 11s; animation-delay: 0s; }
-    .bg-particle:nth-child(2) { left: 28%; bottom: -20px; animation-duration: 15s; animation-delay: -4s; background: #4CE8FF; }
-    .bg-particle:nth-child(3) { left: 54%; bottom: -20px; animation-duration: 13s; animation-delay: -7s; background: #FF4FD8; }
+    .bg-particle:nth-child(2) { left: 28%; bottom: -20px; animation-duration: 15s; animation-delay: -4s; background: #5CE1E6; }
+    .bg-particle:nth-child(3) { left: 54%; bottom: -20px; animation-duration: 13s; animation-delay: -7s; background: #FF7AC8; }
     .bg-particle:nth-child(4) { left: 76%; bottom: -20px; animation-duration: 16s; animation-delay: -2s; }
-    .bg-particle:nth-child(5) { left: 90%; bottom: -20px; animation-duration: 12s; animation-delay: -9s; background: #4CE8FF; }
+    .bg-particle:nth-child(5) { left: 90%; bottom: -20px; animation-duration: 12s; animation-delay: -9s; background: #5CE1E6; }
 
     @keyframes orbFloatA {
       0% { transform: translate(0, 0) scale(1); }
@@ -195,7 +195,7 @@
     }
 
     .dock-bar {
-      background-color: rgba(21, 18, 33, 0.9);
+      background-color: rgba(29, 24, 21, 0.9);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border-subtle);
@@ -261,7 +261,7 @@
     .shimmer-bar {
       position: relative;
       overflow: hidden;
-      background-color: #151221;
+      background-color: #0E101A;
     }
     .shimmer-bar::after {
       content: "";
@@ -282,6 +282,67 @@
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.45); opacity: 0.45; }
     }
+
+    body { background:#06070D !important; background-image:none !important; }
+    .zzz-stripe-bg, .zzz-accent-bar { display:none; }
+    .neon-orb { opacity:.32; }
+    .neon-orb--cyan { opacity:.22; } .neon-orb--magenta { opacity:.18; }
+    .urban-card, .dock-bar, #reelBox, #settingsModal > div {
+      background:linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025)) !important;
+      border:1px solid rgba(255,255,255,.14) !important;
+      backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 20px 50px -24px #000; }
+    .urban-card { border-radius:28px; }
+    .urban-card:hover { border-color:var(--accent-primary) !important; }
+    .dock-bar, .nav-tab, .btn-accent, #page-inicio button { border-radius:999px !important; }
+    .hero-art { border-radius:999px 999px 36px 36px; border:1px solid rgba(255,255,255,.2); box-shadow:0 0 70px -10px var(--accent-glow); }
+    .avatar-ball { border:3px solid var(--accent-primary); box-shadow:0 0 60px -8px var(--accent-glow); background:#141724; }
+    #mascota { animation: flota 3.5s ease-in-out infinite alternate; filter:drop-shadow(0 8px 14px #000a); }
+    @keyframes flota { to { transform: translateY(-10px) rotate(4deg); } }
+    body.no-animations #mascota { animation:none; }
+    @media (prefers-reduced-motion: reduce) { #mascota { animation:none; } }
+  </style>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/solid.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+  <style>.fila{display:flex;align-items:center;gap:.9rem;padding:.9rem 1.1rem;border-radius:22px;min-width:0}</style>
+  <style>
+    #pista { position:fixed; left:0; right:0; bottom:0; height:34vh; z-index:0; pointer-events:none; overflow:hidden; opacity:.4; }
+    #pista .raya { position:absolute; height:2px; width:30vw; left:0; background:linear-gradient(90deg,transparent,var(--accent-primary)); animation:raya 1.6s linear infinite; }
+    #pista .auto { position:absolute; bottom:12%; left:0; width:210px; transform:translateX(-120%); animation:auto 7s cubic-bezier(.45,.05,.55,.95) infinite; filter:drop-shadow(0 0 8px var(--accent-primary)); }
+    #pista .auto img, #pista .auto svg { width:100%; display:block; }
+    #pista .suelo { position:absolute; left:0; right:0; bottom:10%; height:1px; background:var(--accent-primary); box-shadow:0 0 14px var(--accent-primary); }
+    @keyframes raya { from { transform:translateX(100vw); } to { transform:translateX(-30vw); } }
+    @keyframes auto { 0% { transform:translateX(-230px); } 70%,100% { transform:translateX(105vw); } }
+    .letra { display:inline-block; animation:tinte 4.5s ease-in-out infinite; }
+    @keyframes tinte { 0%,100% { color:#F5E050; text-shadow:0 0 8px rgba(245,224,80,.35); } 50% { color:#EDEBE6; text-shadow:none; } }
+    body.no-animations #pista { display:none; }
+    body.no-animations .letra { animation:none; }
+    @media (prefers-reduced-motion: reduce) { #pista { display:none; } .letra { animation:none; } }
+  </style>
+  <style>
+    .neon-orb { opacity:.16; } .neon-orb--cyan { opacity:.1; } .neon-orb--magenta { opacity:.08; }
+    .btn-accent, .nav-tab.active { box-shadow:0 0 8px -2px var(--accent-glow) !important; }
+    .avatar-ball { box-shadow:0 0 18px -6px var(--accent-primary); }
+    #pista { opacity:.35; }
+    #pista .auto { filter:drop-shadow(0 0 4px var(--accent-glow)); }
+  </style>
+  <style>
+    #pista { opacity:1; } #pista .raya, #pista .suelo { opacity:.3; }
+    #pista .raya { animation-direction:reverse; }
+    #pista .auto { width:min(72vw,340px); left:0; bottom:6%; transform:translateX(105vw); filter:none; opacity:.85; animation:auto-izq 9s linear infinite; }
+    @keyframes auto-izq { 0% { transform:translateX(105vw); } 75%,100% { transform:translateX(-360px); } }
+  </style>
+  <style>
+    #pista { height:14vh; min-height:96px; }
+    #pista .raya { width:14vw; height:1px; box-shadow:none; }
+    #pista .raya, #pista .suelo { opacity:.18; box-shadow:none; }
+    #pista .raya:nth-of-type(1) { display:none; }
+    #pista .auto { width:min(42vw,210px); bottom:10%; }
+  </style>
+  <style>
+    .info-caja{width:min(380px,calc(100vw - 32px));max-height:85vh;margin:auto;padding:0;border-radius:24px;background:#10121D;color:#F6F3F0;border:1px solid rgba(255,255,255,.14)}
+    .info-caja::backdrop{background:rgba(3,4,8,.75)}
   </style>
 </head>
 <body class="bg-urban-grid flex flex-col min-h-screen">
@@ -290,44 +351,30 @@
     <div class="neon-orb neon-orb--accent"></div>
     <div class="neon-orb neon-orb--cyan"></div>
     <div class="neon-orb neon-orb--magenta"></div>
-    <div class="bg-particle"></div>
-    <div class="bg-particle"></div>
-    <div class="bg-particle"></div>
-    <div class="bg-particle"></div>
-    <div class="bg-particle"></div>
   </div>
 
   <div class="zzz-stripe-bg" aria-hidden="true"></div>
   <div class="zzz-accent-bar" aria-hidden="true"></div>
 
+  
+  <div id="pista" aria-hidden="true">
+    <i class="raya" style="top:22%"></i><i class="raya" style="top:44%;animation-delay:-.6s"></i><i class="raya" style="top:63%;animation-delay:-1.1s"></i>
+    <div class="suelo"></div>
+    <!-- Para usar tu propia imagen: sube auto.png (sin fondo, mirando a la izquierda) -->
+    <div class="auto"><svg viewBox="0 0 220 70" fill="#0E101A" stroke="var(--accent-primary)" stroke-width="2.5" stroke-linejoin="round"><path d="M6 50 L10 36 L48 31 L86 14 L134 14 L168 33 L208 40 L216 52 L190 55 A18 18 0 0 0 154 55 L70 55 A18 18 0 0 0 34 55 Z"/><path d="M70 30 L92 19 L130 19 L150 31 Z"/><circle cx="52" cy="55" r="13"/><circle cx="172" cy="55" r="13"/></svg></div>
+  </div>
+  <script>
+    { const foto = new Image(); foto.alt = ''; foto.onload = () => document.querySelector('#pista .auto').replaceChildren(foto); foto.src = './auto.png'; }
+  </script>
+
   <header class="fixed top-4 md:top-5 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-2xl">
     <nav class="dock-bar rounded-2xl p-1.5 flex items-center justify-between gap-1 overflow-x-auto" aria-label="Navegación principal">
-      <button type="button" data-page="inicio" class="nav-tab active flex-1 min-w-[64px] flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2.5 py-2 rounded-xl text-[10px] sm:text-xs font-tech uppercase tracking-wider">
-        <svg class="w-4 h-4 shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg>
-        <span>Inicio</span>
-      </button>
-
-      <button type="button" data-page="precios" class="nav-tab flex-1 min-w-[68px] flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2.5 py-2 rounded-xl text-[10px] sm:text-xs font-tech uppercase tracking-wider">
-        <svg class="w-4 h-4 shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3-1.600M12 5.5v2m0 9v2"/></svg>
-        <span>Precios</span>
-      </button>
-
-      <button type="button" data-page="ediciones" class="nav-tab flex-1 min-w-[76px] flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2.5 py-2 rounded-xl text-[10px] sm:text-xs font-tech uppercase tracking-wider">
-        <svg class="w-4 h-4 shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4M12 15v2"/></svg>
-        <span>Ediciones</span>
-      </button>
-
-      <button type="button" data-page="update" class="nav-tab flex-1 min-w-[68px] flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2.5 py-2 rounded-xl text-[10px] sm:text-xs font-tech uppercase tracking-wider">
-        <svg class="w-4 h-4 shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
-        <span>Update</span>
-      </button>
-
-      <button type="button" data-page="contacto" class="nav-tab flex-1 min-w-[64px] flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-2.5 py-2 rounded-xl text-[10px] sm:text-xs font-tech uppercase tracking-wider">
-        <svg class="w-4 h-4 shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3A4 4 0 0011 18.700l1-1"/></svg>
-        <span>Redes</span>
-      </button>
-
-      <button type="button" id="openSettingsBtn" aria-label="Abrir ajustes" class="nav-tab shrink-0 flex items-center justify-center px-3 py-2 rounded-xl text-xs font-tech uppercase tracking-wider border border-[#332B4D]">
+      <button type="button" data-page="inicio" class="nav-tab active flex-1 px-1.5 py-2.5 rounded-xl text-[10px] sm:text-xs font-tech font-semibold uppercase tracking-wider">Inicio</button>
+      <button type="button" data-page="ediciones" class="nav-tab flex-1 px-1.5 py-2.5 rounded-xl text-[10px] sm:text-xs font-tech font-semibold uppercase tracking-wider">Trabajos</button>
+      <button type="button" data-page="precios" class="nav-tab flex-1 px-1.5 py-2.5 rounded-xl text-[10px] sm:text-xs font-tech font-semibold uppercase tracking-wider">Precios</button>
+      <button type="button" data-page="contacto" class="nav-tab flex-1 px-1.5 py-2.5 rounded-xl text-[10px] sm:text-xs font-tech font-semibold uppercase tracking-wider">Contacto</button>
+      <button type="button" data-page="update" class="nav-tab flex-1 px-1.5 py-2.5 rounded-xl text-[10px] sm:text-xs font-tech font-semibold uppercase tracking-wider">Updates</button>
+      <button type="button" id="openSettingsBtn" aria-label="Abrir ajustes" class="nav-tab shrink-0 flex items-center justify-center px-3 py-2 rounded-xl text-xs font-tech uppercase tracking-wider border border-[#2C3047]">
         <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
       </button>
     </nav>
@@ -336,164 +383,26 @@
   <main class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-5 sm:px-6 pt-24 md:pt-28 pb-12 flex flex-col justify-between">
 
     <!-- INICIO -->
-    <section id="page-inicio" class="page-view active flex-1 justify-center items-center text-center py-8 sm:py-16">
-      <div class="relative mb-6 group">
-        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-[#1C182C] border-2 border-accent shadow-[0_0_28px_var(--accent-glow)] overflow-hidden flex items-center justify-center">
-          <img src="./avatar.png" alt="Avatar de Soultx Jirachi" class="w-full h-full object-cover rounded-full" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-          <div class="hidden w-full h-full rounded-full bg-[#151221] flex items-center justify-center">
-            <span class="font-display font-bold text-3xl text-accent tracking-tight">SJ</span>
-          </div>
+    <section id="page-inicio" class="page-view active text-center items-center">
+      <div class="relative w-48 h-48 sm:w-56 sm:h-56 mb-8">
+        <div class="avatar-ball w-full h-full rounded-full overflow-hidden flex items-center justify-center">
+          <img src="./avatar.png" alt="Foto de perfil de Soultx" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=&quot;font-display text-5xl text-accent&quot;>S</span>'">
         </div>
-        <span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-accent border-2 border-[#0D0B14]" title="Disponible"></span>
+        <span class="absolute top-3 right-3 w-5 h-5 rounded-full bg-[#4ADE80] border-4 border-[#06070D]"></span>
+        <button type="button" id="mascota" aria-label="Guiñar" class="absolute -bottom-5 -left-8 w-24 h-24">
+            <img id="cabezaA" src="./cabeza.png" alt="" class="absolute inset-0"><img id="cabezaB" src="./cabeza-guino.png" alt="" class="absolute inset-0 opacity-0">
+          </button>
       </div>
-
-      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#1C182C] border border-[#332B4D] mb-5">
-        <span class="w-2 h-2 rounded-full bg-accent status-ping"></span>
-        <span class="font-tech text-xs font-bold uppercase tracking-[0.18em] text-[#F5F3FA]">Disponible para proyectos</span>
-      </div>
-
-      <h1 class="font-display font-bold text-4xl sm:text-6xl md:text-7xl tracking-tight leading-none mb-4">
-        <span class="text-[#F5F3FA]">Soultx</span>
-        <span class="text-accent mx-2">/</span>
-        <span class="text-[#F5F3FA]">Jirachi</span>
-      </h1>
-
-      <div class="flex items-center justify-center gap-2 mb-6">
-        <span class="h-1 w-10 bg-accent rounded-sm"></span>
-        <span class="h-1 w-4 bg-[#4CE8FF] rounded-sm"></span>
-        <span class="h-1 w-3 bg-[#FF4FD8] rounded-sm"></span>
-      </div>
-
-      <p class="font-tech text-lg sm:text-2xl font-bold uppercase tracking-wider text-[#A69FC2] mb-5">
-        Editor de video &amp; Creador de contenido
-      </p>
-
-      <p class="max-w-lg text-sm sm:text-base text-[#A69FC2] leading-relaxed mb-10">
-        Bienvenido a mi portafolio. <span class="text-[#F5F3FA] font-medium">Nota:</span> no soy un editor profesional, sino un <span class="text-accent font-medium">editor avanzado</span> enfocado en darle buen ritmo, estilo y calidad a tus videos.
-      </p>
-
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <button type="button" onclick="navigateTo('precios')" class="btn-accent px-7 py-3.5 rounded-xl font-tech text-sm sm:text-base uppercase tracking-wider"><svg class="w-4 h-4 mr-2 shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3-1.600M12 5.5v2m0 9v2"/></svg>Ver Precios</button>
-        <button type="button" onclick="navigateTo('ediciones')" class="px-7 py-3.5 rounded-xl bg-[#1C182C] hover:bg-[#26213B] border border-[#332B4D] hover:border-accent font-tech font-bold text-sm sm:text-base uppercase tracking-wider text-[#F5F3FA] transition"><svg class="w-4 h-4 mr-2 shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></svg>Ver Ediciones</button>
-      </div>
-    </section>
-
-    <!-- PRECIOS -->
-    <section id="page-precios" class="page-view flex-1 justify-center py-4 sm:py-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-6">
-        <div>
-          <span class="font-tech text-xs font-bold uppercase tracking-[0.22em] text-accent">Tarifas base</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#F5F3FA] mt-1">Precios de Edición</h2>
-        </div>
-
-        <div class="inline-flex items-center p-1 rounded-xl bg-[#151221] border border-[#332B4D] self-start sm:self-auto">
-          <button type="button" data-currency="MXN" class="currency-btn active px-4 py-2 rounded-lg text-xs font-tech uppercase tracking-wider text-[#A69FC2] transition">MXN ($)</button>
-          <button type="button" data-currency="USD" class="currency-btn px-4 py-2 rounded-lg text-xs font-tech uppercase tracking-wider text-[#A69FC2] transition">USD (~$)</button>
-        </div>
-      </div>
-
-      <div class="mb-6 rounded-2xl bg-[#151221] border border-[#332B4D] border-l-4 border-l-accent p-5 flex items-start gap-3.5">
-        <div class="text-accent shrink-0 mt-0.5">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        </div>
-        <p class="text-xs sm:text-sm text-[#F5F3FA] leading-relaxed">
-          <span class="text-accent font-semibold">Nota importante:</span> Los precios son base y dependen de qué tanto se le agregue a la edición (efectos complejos, motion graphics, subtítulos animados, ritmo, etc.).
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-5">
-        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-tech font-bold uppercase tracking-wider bg-[#151221] text-accent border border-[#332B4D]">Vertical / Corto</span>
-              <span class="text-xs font-tech text-[#A69FC2]">60 SEG</span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-[#F5F3FA] mb-1"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Edición Corta</h3>
-            <p class="text-xs text-[#A69FC2] mb-6">Shorts, Reels o TikToks</p>
-            <div class="mb-6 pb-5 border-b border-[#332B4D]">
-              <span class="price-value font-display text-4xl font-bold text-[#F5F3FA]" data-mxn="$120" data-usd="~$6 - $7">$120</span>
-              <span class="price-unit font-tech text-sm font-bold text-accent ml-1" data-mxn="MXN" data-usd="USD">MXN</span>
-              <p class="price-alt text-xs text-[#A69FC2] mt-1.5" data-mxn="Aprox. $6 - $7 USD" data-usd="Base $120 MXN">Aprox. $6 - $7 USD</p>
-              <p class="text-[11px] font-tech text-accent/90 mt-2">Pago principal: Tarjetas de regalo</p>
-            </div>
-          </div>
-          <button type="button" onclick="navigateTo('contacto')" class="w-full py-2.5 rounded-xl bg-[#151221] hover:bg-accent hover:text-[#0D0B14] border border-[#332B4D] hover:border-transparent font-tech text-xs font-bold uppercase tracking-wider text-[#F5F3FA] transition">Cotizar ahora →</button>
-        </div>
-
-        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-tech font-bold uppercase tracking-wider bg-[#151221] text-[#4CE8FF] border border-[#332B4D]">Estándar YT</span>
-              <span class="text-xs font-tech text-[#A69FC2]">3 - 5 MIN</span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-[#F5F3FA] mb-1"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>Edición Media</h3>
-            <p class="text-xs text-[#A69FC2] mb-6">3 a 5 minutos</p>
-            <div class="mb-6 pb-5 border-b border-[#332B4D]">
-              <span class="price-value font-display text-4xl font-bold text-[#F5F3FA]" data-mxn="$270" data-usd="~$14 - $15">$270</span>
-              <span class="price-unit font-tech text-sm font-bold text-accent ml-1" data-mxn="MXN" data-usd="USD">MXN</span>
-              <p class="price-alt text-xs text-[#A69FC2] mt-1.5" data-mxn="Aprox. $14 - $15 USD" data-usd="Base $270 MXN">Aprox. $14 - $15 USD</p>
-              <p class="text-[11px] font-tech text-accent/90 mt-2">Pago principal: Tarjetas de regalo</p>
-            </div>
-          </div>
-          <button type="button" onclick="navigateTo('contacto')" class="w-full py-2.5 rounded-xl bg-[#151221] hover:bg-accent hover:text-[#0D0B14] border border-[#332B4D] hover:border-transparent font-tech text-xs font-bold uppercase tracking-wider text-[#F5F3FA] transition">Cotizar ahora →</button>
-        </div>
-
-        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-tech font-bold uppercase tracking-wider bg-[#151221] text-[#FF4FD8] border border-[#332B4D]">Completo</span>
-              <span class="text-xs font-tech text-[#A69FC2]">6 - 10 MIN</span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-[#F5F3FA] mb-1"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></svg>Edición Larga</h3>
-            <p class="text-xs text-[#A69FC2] mb-6">6 a 10 minutos</p>
-            <div class="mb-6 pb-5 border-b border-[#332B4D]">
-              <span class="price-value font-display text-4xl font-bold text-[#F5F3FA]" data-mxn="$500" data-usd="~$25 - $27">$500</span>
-              <span class="price-unit font-tech text-sm font-bold text-accent ml-1" data-mxn="MXN" data-usd="USD">MXN</span>
-              <p class="price-alt text-xs text-[#A69FC2] mt-1.5" data-mxn="Aprox. $25 - $27 USD" data-usd="Base $500 MXN">Aprox. $25 - $27 USD</p>
-              <p class="text-[11px] font-tech text-accent/90 mt-2">Pago principal: Tarjetas de regalo</p>
-            </div>
-          </div>
-          <button type="button" onclick="navigateTo('contacto')" class="w-full py-2.5 rounded-xl bg-[#151221] hover:bg-accent hover:text-[#0D0B14] border border-[#332B4D] hover:border-transparent font-tech text-xs font-bold uppercase tracking-wider text-[#F5F3FA] transition">Cotizar ahora →</button>
-        </div>
-      </div>
-
-      <div class="mt-8">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div>
-            <span class="font-tech text-xs font-bold uppercase tracking-[0.22em] text-accent">Métodos aceptados</span>
-            <h3 class="font-display text-2xl font-bold text-[#F5F3FA]">Formas de Pago</h3>
-          </div>
-          <span class="text-xs font-tech text-[#A69FC2] uppercase tracking-wider">Fase de prueba · Tarjetas primero</span>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-5">
-          <div class="urban-card rounded-2xl p-6 border-accent/70">
-            <div class="flex items-center justify-between gap-3 mb-3">
-              <div>
-                <h4 class="font-display text-lg font-bold text-[#F5F3FA]"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v10h16V11M3 7h18v4H3zM12 7v14M12 7S10 3 8 3.500 7 7 12 7zm0 0s2-4 4-3.500S17 7 12 7z"/></svg>Tarjetas de Regalo</h4>
-                <p class="text-xs text-[#A69FC2]">Google Play y otras plataformas</p>
-              </div>
-              <span class="px-2.5 py-1 rounded-md text-[10px] font-tech font-bold uppercase tracking-wider bg-accent text-[#0D0B14]">Activa</span>
-            </div>
-            <p class="text-xs sm:text-sm text-[#A69FC2] leading-relaxed">
-              Método principal por ahora. Antes de comprar el código, escríbeme para confirmar la plataforma exacta, región y monto equivalente a tu cotización.
-            </p>
-          </div>
-
-          <div class="urban-card rounded-2xl p-6 opacity-90">
-            <div class="flex items-center justify-between gap-3 mb-3">
-              <div>
-                <h4 class="font-display text-lg font-bold text-[#F5F3FA]"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Tarjeta de Crédito</h4>
-                <p class="text-xs text-[#A69FC2]">Opción secundaria por confirmar</p>
-              </div>
-              <span class="px-2.5 py-1 rounded-md text-[10px] font-tech font-bold uppercase tracking-wider bg-[#151221] text-[#4CE8FF] border border-[#332B4D]">Próximamente</span>
-            </div>
-            <p class="text-xs sm:text-sm text-[#A69FC2] leading-relaxed">
-              Aún no está habilitada de forma fija. Si la necesitas, pregúntame primero por DM o correo para ver si se puede gestionar de forma excepcional.
-            </p>
-          </div>
-        </div>
-      </div>
+      <p class="text-sm font-semibold uppercase tracking-[0.45em] text-[#A4A8BD]">Hola, soy</p>
+      <h1 class="font-display text-6xl sm:text-8xl mt-1 mb-4" aria-label="Soultx"><span class="letra" style="animation-delay:-3.0s" aria-hidden="true">S</span><span class="letra" style="animation-delay:-2.5s" aria-hidden="true">o</span><span class="letra" style="animation-delay:-2.0s" aria-hidden="true">u</span><span class="letra" style="animation-delay:-1.5s" aria-hidden="true">l</span><span class="letra" style="animation-delay:-1.0s" aria-hidden="true">t</span><span class="letra" style="animation-delay:-0.5s" aria-hidden="true">x</span></h1>
+      <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#A4A8BD] mb-5">Editor de video · Creador de contenido</p>
+      <p class="urban-card !rounded-full px-5 py-2 text-sm font-semibold mb-8"><span class="inline-block w-2.5 h-2.5 rounded-full bg-[#4ADE80] mr-2"></span>Disponible para proyectos</p>
+      <div class="urban-card p-6 max-w-md text-sm text-[#A4A8BD] leading-relaxed">No soy un editor profesional, sino un <span class="text-accent">editor avanzado</span> enfocado en darle buen ritmo, estilo y calidad a tus videos.</div>
+      <div class="w-full">
+      <h2 class="font-display text-2xl text-center mt-12">Mi presentación</h2>
+      <div id="reelBox" class="mt-4 w-full max-w-xs mx-auto rounded-2xl overflow-hidden flex items-center justify-center text-center" style="aspect-ratio:9/16"></div>
+    </div>
+      <button type="button" onclick="navigateTo('contacto')" class="btn-accent mt-8 px-8 py-3 uppercase text-sm">Cotizar</button>
     </section>
 
     <!-- EDICIONES -->
@@ -501,33 +410,33 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <span class="font-tech text-xs font-bold uppercase tracking-[0.22em] text-accent">Showcase de clientes</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#F5F3FA] mt-1">Ediciones</h2>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#F6F3F0] mt-1">Trabajos</h2>
         </div>
 
-        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#151221] border border-accent/60 self-start sm:self-auto">
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#0E101A] border border-accent/60 self-start sm:self-auto">
           <span class="w-2.5 h-2.5 rounded-full bg-accent status-ping"></span>
           <span class="font-tech text-xs font-bold uppercase tracking-wider text-accent">En proceso</span>
         </div>
       </div>
 
-      <div class="mb-6 rounded-2xl bg-[#151221] border border-[#332B4D] border-l-4 border-l-[#4CE8FF] p-5">
-        <p class="text-xs sm:text-sm text-[#F5F3FA] leading-relaxed">
-          <span class="text-[#4CE8FF] font-semibold">Estado actual:</span> Aún no hay entregas públicas de clientes. Cuando lleguen los primeros pedidos, aquí aparecerán los videos terminados o avances autorizados.
+      <div class="mb-6 rounded-2xl bg-[#0E101A] border border-[#2C3047] border-l-4 border-l-[#5CE1E6] p-5">
+        <p class="text-xs sm:text-sm text-[#F6F3F0] leading-relaxed">
+          <span class="text-[#5CE1E6] font-semibold">Estado actual:</span> Aún no hay entregas públicas de clientes. Cuando lleguen los primeros pedidos, aquí aparecerán los videos terminados o avances autorizados.
         </p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-5">
         <div class="urban-card rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <div class="aspect-video rounded-xl shimmer-bar border border-[#332B4D] flex flex-col items-center justify-center gap-2 mb-4">
+            <div class="aspect-video rounded-xl shimmer-bar border border-[#2C3047] flex flex-col items-center justify-center gap-2 mb-4">
               <span class="px-2.5 py-1 rounded-md text-[10px] font-tech font-bold uppercase tracking-wider bg-accent/15 text-accent border border-accent/40">En proceso</span>
-              <svg class="w-6 h-6 text-[#A69FC2] shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4M12 15v2"/></svg>
-              <span class="text-[11px] font-tech text-[#A69FC2]">Slot #01</span>
+              <svg class="w-6 h-6 text-[#A4A8BD] shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4M12 15v2"/></svg>
+              <span class="text-[11px] font-tech text-[#A4A8BD]">Slot #01</span>
             </div>
-            <h3 class="font-display text-lg font-bold text-[#F5F3FA]"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM4 10l-1-4 15-3 1 4zM8 5l3 3M13 4l3 3"/></svg>Proyecto de cliente</h3>
-            <p class="text-xs text-[#A69FC2] mt-1">Esperando comisión o render final.</p>
+            <h3 class="font-display text-lg font-bold text-[#F6F3F0]"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM4 10l-1-4 15-3 1 4zM8 5l3 3M13 4l3 3"/></svg>Proyecto de cliente</h3>
+            <p class="text-xs text-[#A4A8BD] mt-1">Esperando comisión o render final.</p>
           </div>
-          <div class="mt-5 pt-3 border-t border-[#332B4D] flex items-center justify-between text-[11px] font-tech text-[#A69FC2]">
+          <div class="mt-5 pt-3 border-t border-[#2C3047] flex items-center justify-between text-[11px] font-tech text-[#A4A8BD]">
             <span>FORMATO: PENDIENTE</span>
             <span class="text-accent">EN PROCESO</span>
           </div>
@@ -535,33 +444,33 @@
 
         <div class="urban-card rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <div class="aspect-video rounded-xl shimmer-bar border border-[#332B4D] flex flex-col items-center justify-center gap-2 mb-4">
-              <span class="px-2.5 py-1 rounded-md text-[10px] font-tech font-bold uppercase tracking-wider bg-[#4CE8FF]/15 text-[#4CE8FF] border border-[#4CE8FF]/40">En proceso</span>
-              <svg class="w-6 h-6 text-[#A69FC2] shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4M12 15v2"/></svg>
-              <span class="text-[11px] font-tech text-[#A69FC2]">Slot #02</span>
+            <div class="aspect-video rounded-xl shimmer-bar border border-[#2C3047] flex flex-col items-center justify-center gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md text-[10px] font-tech font-bold uppercase tracking-wider bg-[#5CE1E6]/15 text-[#5CE1E6] border border-[#5CE1E6]/40">En proceso</span>
+              <svg class="w-6 h-6 text-[#A4A8BD] shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4M12 15v2"/></svg>
+              <span class="text-[11px] font-tech text-[#A4A8BD]">Slot #02</span>
             </div>
-            <h3 class="font-display text-lg font-bold text-[#F5F3FA]"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Edición vertical / YT</h3>
-            <p class="text-xs text-[#A69FC2] mt-1">Espacio reservado para futuros encargos.</p>
+            <h3 class="font-display text-lg font-bold text-[#F6F3F0]"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Edición vertical / YT</h3>
+            <p class="text-xs text-[#A4A8BD] mt-1">Espacio reservado para futuros encargos.</p>
           </div>
-          <div class="mt-5 pt-3 border-t border-[#332B4D] flex items-center justify-between text-[11px] font-tech text-[#A69FC2]">
+          <div class="mt-5 pt-3 border-t border-[#2C3047] flex items-center justify-between text-[11px] font-tech text-[#A4A8BD]">
             <span>FORMATO: PENDIENTE</span>
-            <span class="text-[#4CE8FF]">EN PROCESO</span>
+            <span class="text-[#5CE1E6]">EN PROCESO</span>
           </div>
         </div>
 
         <div class="urban-card rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <div class="aspect-video rounded-xl shimmer-bar border border-[#332B4D] flex flex-col items-center justify-center gap-2 mb-4">
-              <span class="px-2.5 py-1 rounded-md text-[10px] font-tech font-bold uppercase tracking-wider bg-[#FF4FD8]/15 text-[#FF4FD8] border border-[#FF4FD8]/40">En proceso</span>
-              <svg class="w-6 h-6 text-[#A69FC2] shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4M12 15v2"/></svg>
-              <span class="text-[11px] font-tech text-[#A69FC2]">Slot #03</span>
+            <div class="aspect-video rounded-xl shimmer-bar border border-[#2C3047] flex flex-col items-center justify-center gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md text-[10px] font-tech font-bold uppercase tracking-wider bg-[#FF7AC8]/15 text-[#FF7AC8] border border-[#FF7AC8]/40">En proceso</span>
+              <svg class="w-6 h-6 text-[#A4A8BD] shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4M12 15v2"/></svg>
+              <span class="text-[11px] font-tech text-[#A4A8BD]">Slot #03</span>
             </div>
-            <h3 class="font-display text-lg font-bold text-[#F5F3FA]"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></svg>Montaje especial</h3>
-            <p class="text-xs text-[#A69FC2] mt-1">Disponible para cotizar y agendar.</p>
+            <h3 class="font-display text-lg font-bold text-[#F6F3F0]"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></svg>Montaje especial</h3>
+            <p class="text-xs text-[#A4A8BD] mt-1">Disponible para cotizar y agendar.</p>
           </div>
-          <div class="mt-5 pt-3 border-t border-[#332B4D] flex items-center justify-between text-[11px] font-tech text-[#A69FC2]">
+          <div class="mt-5 pt-3 border-t border-[#2C3047] flex items-center justify-between text-[11px] font-tech text-[#A4A8BD]">
             <span>FORMATO: PENDIENTE</span>
-            <span class="text-[#FF4FD8]">EN PROCESO</span>
+            <span class="text-[#FF7AC8]">EN PROCESO</span>
           </div>
         </div>
       </div>
@@ -571,61 +480,193 @@
       </div>
     </section>
 
-    <!-- UPDATE -->
-    <section id="page-update" class="page-view flex-1 justify-center py-4 sm:py-8">
+    <!-- PRECIOS -->
+    <section id="page-precios" class="page-view flex-1 justify-center py-4 sm:py-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-6">
+        <div>
+          <span class="font-tech text-xs font-bold uppercase tracking-[0.22em] text-accent">Tarifas base</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#F6F3F0] mt-1">Precios de Edición</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="document.getElementById('condiciones').showModal()" class="px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-accent border border-[#2C3047] bg-[#0E101A]">Condiciones</button>
+        <div class="inline-flex items-center p-1 rounded-xl bg-[#0E101A] border border-[#2C3047] self-start sm:self-auto">
+          <button type="button" data-currency="MXN" class="currency-btn active px-4 py-2 rounded-lg text-xs font-tech uppercase tracking-wider text-[#A4A8BD] transition">MXN ($)</button>
+          <button type="button" data-currency="USD" class="currency-btn px-4 py-2 rounded-lg text-xs font-tech uppercase tracking-wider text-[#A4A8BD] transition">USD (~$)</button>
+        </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 mb-3">
+        <div class="urban-card fila"><img src="./mercadopago.png" alt="" class="w-9 h-9 object-contain shrink-0" onerror="this.outerHTML='<span class=&quot;w-9 text-center text-2xl shrink-0&quot; style=&quot;color:#4FC3F7&quot;><i class=&quot;fa-solid fa-handshake&quot;></i></span>'"><b class="text-sm">Mercado Pago</b></div>
+        <div class="urban-card fila"><span class="w-9 text-center text-2xl shrink-0" style="color:#3DDC84"><i class="fa-brands fa-google-play" aria-hidden="true"></i></span><b class="text-sm">Tarjetas de regalo</b></div>
+      </div>
+      <p class="text-xs text-[#A4A8BD] mb-5">Antes de comprar una tarjeta de regalo, escríbeme para confirmar plataforma, región y monto.</p>
+      <div class="mb-6 rounded-2xl bg-[#0E101A] border border-[#2C3047] border-l-4 border-l-accent p-5 flex items-start gap-3.5">
+        <div class="text-accent shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <p class="text-xs sm:text-sm text-[#F6F3F0] leading-relaxed">
+          <span class="text-accent font-semibold">Nota importante:</span> Los precios son base y dependen de qué tanto se le agregue a la edición (efectos complejos, motion graphics, subtítulos animados, ritmo, etc.).
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-tech font-bold uppercase tracking-wider bg-[#0E101A] text-accent border border-[#2C3047]">Vertical / Corto</span>
+              <span class="text-xs font-tech text-[#A4A8BD]">60 SEG</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-[#F6F3F0] mb-1"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Edición Corta</h3>
+            <p class="text-xs text-[#A4A8BD] mb-6">Shorts, Reels o TikToks</p>
+            <div class="mb-6 pb-5 border-b border-[#2C3047]">
+              <span class="price-value font-display text-4xl font-bold text-[#F6F3F0]" data-mxn="$100" data-usd="~$5">$100</span>
+              <span class="price-unit font-tech text-sm font-bold text-accent ml-1" data-mxn="MXN" data-usd="USD">MXN</span>
+              <p class="price-alt text-xs text-[#A4A8BD] mt-1.5" data-mxn="Aprox. $5 USD" data-usd="Base $100 MXN">Aprox. $5 USD</p>
+              <p class="text-[11px] font-tech text-accent/90 mt-2">Tarjeta (Mercado Pago) o tarjeta de regalo</p>
+            </div>
+          </div>
+          <a href="mailto:soultxcontacto@gmail.com?subject=Cotizaci%C3%B3n%3A%20Edici%C3%B3n%20Corta" class="block text-center w-full py-2.5 rounded-xl bg-[#0E101A] hover:bg-[var(--accent-primary)] hover:text-[#06070D] border border-[#2C3047] hover:border-transparent font-tech text-xs font-bold uppercase tracking-wider text-[#F6F3F0] transition">Cotizar ahora →</a>
+        </div>
+
+        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-tech font-bold uppercase tracking-wider bg-[#0E101A] text-accent border border-[#2C3047]">Vertical / Corto</span>
+              <span class="text-xs font-tech text-[#A4A8BD]">1 - 2 MIN</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-[#F6F3F0] mb-1"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Edición Corta Plus</h3>
+            <p class="text-xs text-[#A4A8BD] mb-6">Videos de 1 a 2 minutos</p>
+            <div class="mb-6 pb-5 border-b border-[#2C3047]">
+              <span class="price-value font-display text-4xl font-bold text-[#F6F3F0]" data-mxn="$120" data-usd="~$6 - $7">$120</span>
+              <span class="price-unit font-tech text-sm font-bold text-accent ml-1" data-mxn="MXN" data-usd="USD">MXN</span>
+              <p class="price-alt text-xs text-[#A4A8BD] mt-1.5" data-mxn="Aprox. $6 - $7 USD" data-usd="Base $120 MXN">Aprox. $6 - $7 USD</p>
+              <p class="text-[11px] font-tech text-accent/90 mt-2">Tarjeta (Mercado Pago) o tarjeta de regalo</p>
+            </div>
+          </div>
+          <a href="mailto:soultxcontacto@gmail.com?subject=Cotizaci%C3%B3n%3A%20Edici%C3%B3n%20Corta%20Plus" class="block text-center w-full py-2.5 rounded-xl bg-[#0E101A] hover:bg-[var(--accent-primary)] hover:text-[#06070D] border border-[#2C3047] hover:border-transparent font-tech text-xs font-bold uppercase tracking-wider text-[#F6F3F0] transition">Cotizar ahora →</a>
+        </div>
+
+        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-tech font-bold uppercase tracking-wider bg-[#0E101A] text-[#5CE1E6] border border-[#2C3047]">Estándar YT</span>
+              <span class="text-xs font-tech text-[#A4A8BD]">3 - 5 MIN</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-[#F6F3F0] mb-1"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>Edición Media</h3>
+            <p class="text-xs text-[#A4A8BD] mb-6">3 a 5 minutos</p>
+            <div class="mb-6 pb-5 border-b border-[#2C3047]">
+              <span class="price-value font-display text-4xl font-bold text-[#F6F3F0]" data-mxn="$270" data-usd="~$14 - $15">$270</span>
+              <span class="price-unit font-tech text-sm font-bold text-accent ml-1" data-mxn="MXN" data-usd="USD">MXN</span>
+              <p class="price-alt text-xs text-[#A4A8BD] mt-1.5" data-mxn="Aprox. $14 - $15 USD" data-usd="Base $270 MXN">Aprox. $14 - $15 USD</p>
+              <p class="text-[11px] font-tech text-accent/90 mt-2">Tarjeta (Mercado Pago) o tarjeta de regalo</p>
+            </div>
+          </div>
+          <a href="mailto:soultxcontacto@gmail.com?subject=Cotizaci%C3%B3n%3A%20Edici%C3%B3n%20Media" class="block text-center w-full py-2.5 rounded-xl bg-[#0E101A] hover:bg-[var(--accent-primary)] hover:text-[#06070D] border border-[#2C3047] hover:border-transparent font-tech text-xs font-bold uppercase tracking-wider text-[#F6F3F0] transition">Cotizar ahora →</a>
+        </div>
+
+        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-tech font-bold uppercase tracking-wider bg-[#0E101A] text-[#FF7AC8] border border-[#2C3047]">Completo</span>
+              <span class="text-xs font-tech text-[#A4A8BD]">6 - 10 MIN</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-[#F6F3F0] mb-1"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></svg>Edición Larga</h3>
+            <p class="text-xs text-[#A4A8BD] mb-6">6 a 10 minutos</p>
+            <div class="mb-6 pb-5 border-b border-[#2C3047]">
+              <span class="price-value font-display text-4xl font-bold text-[#F6F3F0]" data-mxn="$500" data-usd="~$25 - $27">$500</span>
+              <span class="price-unit font-tech text-sm font-bold text-accent ml-1" data-mxn="MXN" data-usd="USD">MXN</span>
+              <p class="price-alt text-xs text-[#A4A8BD] mt-1.5" data-mxn="Aprox. $25 - $27 USD" data-usd="Base $500 MXN">Aprox. $25 - $27 USD</p>
+              <p class="text-[11px] font-tech text-accent/90 mt-2">Tarjeta (Mercado Pago) o tarjeta de regalo</p>
+            </div>
+          </div>
+          <a href="mailto:soultxcontacto@gmail.com?subject=Cotizaci%C3%B3n%3A%20Edici%C3%B3n%20Larga" class="block text-center w-full py-2.5 rounded-xl bg-[#0E101A] hover:bg-[var(--accent-primary)] hover:text-[#06070D] border border-[#2C3047] hover:border-transparent font-tech text-xs font-bold uppercase tracking-wider text-[#F6F3F0] transition">Cotizar ahora →</a>
+        </div>
+      </div>
+
+      </section>
+
+    <!-- REDES Y CONTACTO -->
+    <section id="page-contacto" class="page-view flex-1 justify-center py-4 sm:py-8">
+      <div class="mb-6">
+        <span class="font-tech text-xs font-bold uppercase tracking-[0.22em] text-accent">Canales oficiales</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#F6F3F0] mt-1">Redes y Contacto</h2>
+        <p class="text-xs sm:text-sm text-[#A4A8BD] mt-2">
+          Escríbeme o mira mi contenido en cualquiera de mis plataformas. Todo el trato se mantiene bajo <span class="text-[#F6F3F0] font-medium">Soultx | Jirachi</span>.
+        </p>
+      </div>
+
+      <button type="button" onclick="document.getElementById('comoPedir').showModal()" class="px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-accent border border-[#2C3047] bg-[#0E101A] self-center mb-4">¿Cómo pedir un video?</button>
+      <div class="flex flex-col gap-3 w-full max-w-md mx-auto">
+        <a href="https://www.tiktok.com/@soultx" target="_blank" rel="noopener noreferrer" class="urban-card fila"><span class="w-9 text-center text-2xl shrink-0" style="color:#25F4EE"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></span><span class="min-w-0"><b class="block">TikTok</b><small class="text-[#A4A8BD] break-all">@soultx</small></span></a>
+        <a href="https://www.instagram.com/soultx_jirachi" target="_blank" rel="noopener noreferrer" class="urban-card fila"><span class="w-9 text-center text-2xl shrink-0" style="color:#FF6AB0"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span><span class="min-w-0"><b class="block">Instagram</b><small class="text-[#A4A8BD] break-all">@soultx_jirachi</small></span></a>
+        <a href="https://youtube.com/@soultxgd" target="_blank" rel="noopener noreferrer" class="urban-card fila"><span class="w-9 text-center text-2xl shrink-0" style="color:#FF4B4B"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span><span class="min-w-0"><b class="block">YouTube</b><small class="text-[#A4A8BD] break-all">@soultxgd</small></span></a>
+        <button type="button" onclick="copyText('soultxxd','Usuario de Discord copiado')" class="urban-card fila text-left"><span class="w-9 text-center text-2xl shrink-0" style="color:#8C9EFF"><i class="fa-brands fa-discord" aria-hidden="true"></i></span><span><b class="block">Discord</b><small class="text-[#A4A8BD]">soultxxd · toca para copiar</small></span></button>
+        <a href="mailto:soultxcontacto@gmail.com"  class="urban-card fila"><span class="w-9 text-center text-2xl shrink-0" style="color:#7DBBFF"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><span class="min-w-0"><b class="block">Correo</b><small class="text-[#A4A8BD] break-all">soultxcontacto@gmail.com</small></span></a>
+      </div>
+    </section>
+
+    
+    <section id="page-update" class="page-view"><div class="pt-5">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <span class="font-tech text-xs font-bold uppercase tracking-[0.22em] text-accent">Bitácora y canal</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#F5F3FA] mt-1">Update</h2>
-          <p class="text-xs sm:text-sm text-[#A69FC2] mt-1.5">
-            Novedades, contenido destacado e historial de actualizaciones de <span class="text-[#F5F3FA] font-medium">Jirachi</span>.
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#F6F3F0] mt-1">Updates</h2>
+          <p class="text-xs sm:text-sm text-[#A4A8BD] mt-1.5">
+            Novedades, contenido destacado e historial de actualizaciones de <span class="text-[#F6F3F0] font-medium">Jirachi</span>.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-3 py-1.5 rounded-xl bg-[#151221] border border-accent/60 font-tech text-[11px] font-bold uppercase tracking-wider text-accent">Actual · Update 0.5</span>
-          <div class="inline-flex items-center p-1 rounded-xl bg-[#151221] border border-[#332B4D]">
-            <button type="button" data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-[11px] font-tech uppercase tracking-wider text-[#A69FC2] transition">Todo</button>
-            <button type="button" data-filter="portafolio" class="filter-btn px-3 py-1.5 rounded-lg text-[11px] font-tech uppercase tracking-wider text-[#A69FC2] transition">Portafolio</button>
-            <button type="button" data-filter="canal" class="filter-btn px-3 py-1.5 rounded-lg text-[11px] font-tech uppercase tracking-wider text-[#A69FC2] transition">Canal</button>
+          <span class="px-3 py-1.5 rounded-xl bg-[#0E101A] border border-accent/60 font-tech text-[11px] font-bold uppercase tracking-wider text-accent">Actual · Update 0.6</span>
+          <div class="inline-flex items-center p-1 rounded-xl bg-[#0E101A] border border-[#2C3047]">
+            <button type="button" data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-[11px] font-tech uppercase tracking-wider text-[#A4A8BD] transition">Todo</button>
+            <button type="button" data-filter="anuncios" class="filter-btn px-3 py-1.5 rounded-lg text-[11px] font-tech uppercase tracking-wider text-[#A4A8BD] transition">Anuncios</button>
+            <button type="button" data-filter="portafolio" class="filter-btn px-3 py-1.5 rounded-lg text-[11px] font-tech uppercase tracking-wider text-[#A4A8BD] transition">Portafolio</button>
+            <button type="button" data-filter="canal" class="filter-btn px-3 py-1.5 rounded-lg text-[11px] font-tech uppercase tracking-wider text-[#A4A8BD] transition">Canal</button>
           </div>
         </div>
       </div>
 
-      <!-- Anuncios -->
-      <article class="urban-card rounded-2xl p-5 sm:p-6 mb-5 border-l-4 border-l-[#FF4FD8]">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="font-tech text-xs font-bold uppercase tracking-wider text-accent">Anuncios · Soultx</span>
-          <span class="text-xs font-tech text-[#A69FC2]">Aviso destacado</span>
-        </div>
-        <h3 class="font-display text-lg sm:text-xl font-bold text-[#F5F3FA] mb-2"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg>Novedades y avisos</h3>
-        <p class="text-xs sm:text-sm text-[#A69FC2] leading-relaxed">Este espacio se utilizará para comunicar cambios en los servicios, disponibilidad para proyectos y noticias importantes del portafolio.</p>
-      </article>
+      <!-- Anuncios y ofertas: agrega aquí más tarjetas con data-category="anuncios" -->
+      <h3 data-category="anuncios" class="font-display text-xl mb-3">Anuncios y ofertas</h3>
+      <article data-category="anuncios" class="urban-card rounded-2xl p-5 mb-5">
+          <span class="text-xs font-bold uppercase text-accent">Comunicado · Dinámica 2027</span>
+          <h3 class="font-display text-xl mt-1 mb-2">Edito gratis a 3 personas</h3>
+          <p class="text-sm text-[#A4A8BD] mb-2">Deja tu idea en los comentarios del video de la dinámica o mándamela por DM. Elegiré las 3 ideas que más me gusten y editaré 1 video de hasta 60 segundos para cada una.</p>
+          <p class="text-sm text-[#A4A8BD]">Fecha límite: <span class="fecha-dinamica text-accent">por anunciar</span></p>
+        </article>
 
       <!-- Último video de YouTube (Jirachi) -->
       <article data-category="canal" class="urban-card rounded-2xl p-5 sm:p-6 mb-5 border-accent/60">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <span class="font-tech text-xs font-bold uppercase tracking-wider text-accent">Último contenido destacado · YouTube</span>
-          <span id="ytVideoDate" class="text-xs font-tech text-[#A69FC2]">Sincronizando...</span>
+          <span id="ytVideoDate" class="text-xs font-tech text-[#A4A8BD]">Sincronizando...</span>
         </div>
-        <h3 id="ytVideoTitle" class="font-display text-lg sm:text-xl font-bold text-[#F5F3FA] mb-3">Cargando último video...</h3>
-        <div id="ytVideoContainer" class="aspect-video w-full rounded-xl overflow-hidden bg-[#151221] border border-[#332B4D] flex items-center justify-center text-xs text-[#A69FC2]">
+        <h3 id="ytVideoTitle" class="font-display text-lg sm:text-xl font-bold text-[#F6F3F0] mb-3">Cargando último video...</h3>
+        <div id="ytVideoContainer" class="aspect-video w-full rounded-xl overflow-hidden bg-[#0E101A] border border-[#2C3047] flex items-center justify-center text-xs text-[#A4A8BD]">
           Preparando video destacado...
         </div>
-        <div class="mt-3 flex items-center justify-between gap-2">
-          <span class="text-[11px] font-tech text-[#A69FC2]">ID: UCae2mln1OooUlCE2Q5Xhy5g</span>
+        <div class="mt-3 flex justify-end">
           <a id="ytVideoLink" href="https://www.youtube.com/@SOULTXGD" target="_blank" rel="noopener noreferrer" class="text-xs font-tech uppercase tracking-wider text-accent hover:underline">Abrir en YouTube →</a>
         </div>
       </article>
 
       <div id="updateList" class="space-y-4">
-        <article data-category="portafolio" class="urban-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-[#FF4FD8]">
+        <article data-category="portafolio" class="urban-card rounded-2xl p-5 border-l-4 border-l-accent">
+          <span class="text-xs font-bold uppercase text-accent">Portafolio · Update 0.6</span>
+          <h3 class="font-display text-xl mt-1 mb-1">Nuevo estilo</h3>
+          <p class="text-sm text-[#A4A8BD]">Estilo de vidrio, pago con tarjeta por Mercado Pago, colores personalizables y mascota que guiña.</p>
+        </article>
+
+        <article data-category="portafolio" class="urban-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-[#FF7AC8]">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="font-tech text-xs font-bold uppercase tracking-wider text-[#FF4FD8]">Portafolio · Update 0.5</span>
-            <span class="text-xs font-tech text-[#A69FC2]">Versión actual</span>
+            <span class="font-tech text-xs font-bold uppercase tracking-wider text-[#FF7AC8]">Portafolio · Update 0.5</span>
+            <span class="text-xs font-tech text-[#A4A8BD]">Versión anterior</span>
           </div>
-          <h3 class="font-display text-lg font-bold text-[#F5F3FA] mb-1.5">Iconos en toda la página</h3>
-          <p class="text-xs sm:text-sm text-[#A69FC2] leading-relaxed">
+          <h3 class="font-display text-lg font-bold text-[#F6F3F0] mb-1.5">Iconos en toda la página</h3>
+          <p class="text-xs sm:text-sm text-[#A4A8BD] leading-relaxed">
             Regresan los iconos del menú y se agregan nuevos en botones y tarjetas.
           </p>
         </article>
@@ -633,162 +674,100 @@
         <article data-category="portafolio" class="urban-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-accent">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="font-tech text-xs font-bold uppercase tracking-wider text-accent">Portafolio · Update 0.4</span>
-            <span class="text-xs font-tech text-[#A69FC2]">Penúltima versión</span>
+            <span class="text-xs font-tech text-[#A4A8BD]">Rediseño neón</span>
           </div>
-          <h3 class="font-display text-lg font-bold text-[#F5F3FA] mb-1.5">Rediseño neón y animaciones de fondo</h3>
-          <p class="text-xs sm:text-sm text-[#A69FC2] leading-relaxed">
+          <h3 class="font-display text-lg font-bold text-[#F6F3F0] mb-1.5">Rediseño neón y animaciones de fondo</h3>
+          <p class="text-xs sm:text-sm text-[#A4A8BD] leading-relaxed">
             Cambio a paleta oscura vibrante con acentos neón, orbes de luz, partículas geométricas y control desde Ajustes.
           </p>
         </article>
 
-        <article data-category="portafolio" class="urban-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-[#4CE8FF]">
+        <article data-category="portafolio" class="urban-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-[#5CE1E6]">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="font-tech text-xs font-bold uppercase tracking-wider text-[#4CE8FF]">Portafolio · Update 0.3</span>
-            <span class="text-xs font-tech text-[#A69FC2]">Navegación</span>
+            <span class="font-tech text-xs font-bold uppercase tracking-wider text-[#5CE1E6]">Portafolio · Update 0.3</span>
+            <span class="text-xs font-tech text-[#A4A8BD]">Navegación</span>
           </div>
-          <h3 class="font-display text-lg font-bold text-[#F5F3FA] mb-1.5">Botones en la parte superior</h3>
-          <p class="text-xs sm:text-sm text-[#A69FC2] leading-relaxed">
+          <h3 class="font-display text-lg font-bold text-[#F6F3F0] mb-1.5">Botones en la parte superior</h3>
+          <p class="text-xs sm:text-sm text-[#A4A8BD] leading-relaxed">
             Reubicación del dock de navegación arriba para acceder más rápido a Inicio, Precios y Redes.
           </p>
         </article>
 
-        <article data-category="portafolio" class="urban-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-[#FF4FD8]">
+        <article data-category="portafolio" class="urban-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-[#FF7AC8]">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="font-tech text-xs font-bold uppercase tracking-wider text-[#FF4FD8]">Portafolio · Update 0.2</span>
-            <span class="text-xs font-tech text-[#A69FC2]">Identidad</span>
+            <span class="font-tech text-xs font-bold uppercase tracking-wider text-[#FF7AC8]">Portafolio · Update 0.2</span>
+            <span class="text-xs font-tech text-[#A4A8BD]">Identidad</span>
           </div>
-          <h3 class="font-display text-lg font-bold text-[#F5F3FA] mb-1.5">Cambio de foto de perfil</h3>
-          <p class="text-xs sm:text-sm text-[#A69FC2] leading-relaxed">
+          <h3 class="font-display text-lg font-bold text-[#F6F3F0] mb-1.5">Cambio de foto de perfil</h3>
+          <p class="text-xs sm:text-sm text-[#A4A8BD] leading-relaxed">
             Actualización del avatar principal de Soultx / Jirachi en el portafolio.
           </p>
         </article>
 
-        <article data-category="canal" class="urban-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-accent">
+        <article data-category="portafolio" class="urban-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-[#5CE1E6]">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="font-tech text-xs font-bold uppercase tracking-wider text-accent">Canal · Jirachi</span>
-            <span class="text-xs font-tech text-[#A69FC2]">Contenido principal</span>
+            <span class="font-tech text-xs font-bold uppercase tracking-wider text-[#5CE1E6]">Portafolio · Update 0.1</span>
+            <span class="text-xs font-tech text-[#A4A8BD]">Lanzamiento</span>
           </div>
-          <h3 class="font-display text-lg font-bold text-[#F5F3FA] mb-1.5">Geometry Dash, gameplays y datos</h3>
-          <p class="text-xs sm:text-sm text-[#A69FC2] leading-relaxed">
-            Canal enfocado en runs, anécdotas, curiosidades y pruebas de ritmo/edición.
-          </p>
-        </article>
-
-        <article data-category="portafolio" class="urban-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-[#4CE8FF]">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="font-tech text-xs font-bold uppercase tracking-wider text-[#4CE8FF]">Portafolio · Update 0.1</span>
-            <span class="text-xs font-tech text-[#A69FC2]">Lanzamiento</span>
-          </div>
-          <h3 class="font-display text-lg font-bold text-[#F5F3FA] mb-1.5">Update de inicio</h3>
-          <p class="text-xs sm:text-sm text-[#A69FC2] leading-relaxed">
+          <h3 class="font-display text-lg font-bold text-[#F6F3F0] mb-1.5">Update de inicio</h3>
+          <p class="text-xs sm:text-sm text-[#A4A8BD] leading-relaxed">
             Primera versión publicada del portafolio con tarifas base MXN/USD y enlaces oficiales.
           </p>
         </article>
       </div>
-    </section>
+    </div></section>
 
-    <!-- REDES Y CONTACTO -->
-    <section id="page-contacto" class="page-view flex-1 justify-center py-4 sm:py-8">
-      <div class="mb-6">
-        <span class="font-tech text-xs font-bold uppercase tracking-[0.22em] text-accent">Canales oficiales</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#F5F3FA] mt-1">Redes y Contacto</h2>
-        <p class="text-xs sm:text-sm text-[#A69FC2] mt-2">
-          Escríbeme o mira mi contenido en cualquiera de mis plataformas. Todo el trato se mantiene bajo <span class="text-[#F5F3FA] font-medium">Soultx | Jirachi</span>.
-        </p>
-      </div>
-
-      <div class="grid sm:grid-cols-2 gap-5">
-        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between gap-5">
-          <div>
-            <h3 class="font-display text-lg font-bold text-[#F5F3FA]"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>TikTok</h3>
-            <p class="text-xs font-tech text-[#A69FC2]">@soultx</p>
-          </div>
-          <div class="flex items-center gap-2.5">
-            <a href="https://www.tiktok.com/@soultx" target="_blank" rel="noopener noreferrer" class="btn-accent flex-1 text-center py-2.5 px-4 rounded-xl font-tech text-xs uppercase tracking-wider">Abrir TikTok</a>
-            <button type="button" onclick="copyText('https://www.tiktok.com/@soultx', 'Enlace de TikTok copiado')" class="py-2.5 px-4 rounded-xl bg-[#151221] hover:bg-[#26213B] border border-[#332B4D] hover:border-accent font-tech text-xs font-bold uppercase tracking-wider text-[#F5F3FA] transition"><svg class="w-3.5 h-3.5 mr-1.5 shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></svg>Copiar</button>
-          </div>
-        </div>
-
-        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between gap-5">
-          <div>
-            <h3 class="font-display text-lg font-bold text-[#F5F3FA]"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>Instagram</h3>
-            <p class="text-xs font-tech text-[#A69FC2]">@soultx_jirachi</p>
-          </div>
-          <div class="flex items-center gap-2.5">
-            <a href="https://www.instagram.com/soultx_jirachi?lqvp=ODVtbjVmenl0bXU3" target="_blank" rel="noopener noreferrer" class="btn-accent flex-1 text-center py-2.5 px-4 rounded-xl font-tech text-xs uppercase tracking-wider">Abrir Instagram</a>
-            <button type="button" onclick="copyText('https://www.instagram.com/soultx_jirachi?lqvp=ODVtbjVmenl0bXU3', 'Enlace de Instagram copiado')" class="py-2.5 px-4 rounded-xl bg-[#151221] hover:bg-[#26213B] border border-[#332B4D] hover:border-accent font-tech text-xs font-bold uppercase tracking-wider text-[#F5F3FA] transition"><svg class="w-3.5 h-3.5 mr-1.5 shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></svg>Copiar</button>
-          </div>
-        </div>
-
-        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between gap-5">
-          <div>
-            <h3 class="font-display text-lg font-bold text-[#F5F3FA]"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>YouTube</h3>
-            <p class="text-xs font-tech text-[#A69FC2]">@soultxgd</p>
-          </div>
-          <div class="flex items-center gap-2.5">
-            <a href="https://youtube.com/@soultxgd?si=fyD3SdhHBRj90sjM" target="_blank" rel="noopener noreferrer" class="btn-accent flex-1 text-center py-2.5 px-4 rounded-xl font-tech text-xs uppercase tracking-wider">Abrir YouTube</a>
-            <button type="button" onclick="copyText('https://youtube.com/@soultxgd?si=fyD3SdhHBRj90sjM', 'Enlace de YouTube copiado')" class="py-2.5 px-4 rounded-xl bg-[#151221] hover:bg-[#26213B] border border-[#332B4D] hover:border-accent font-tech text-xs font-bold uppercase tracking-wider text-[#F5F3FA] transition"><svg class="w-3.5 h-3.5 mr-1.5 shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></svg>Copiar</button>
-          </div>
-        </div>
-
-        <div class="urban-card rounded-2xl p-6 flex flex-col justify-between gap-5">
-          <div>
-            <h3 class="font-display text-lg font-bold text-[#F5F3FA]"><svg class="w-5 h-5 mr-2 text-accent shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Gmail</h3>
-            <p class="text-xs font-tech text-[#A69FC2]">soultxcontacto@gmail.com</p>
-          </div>
-          <div class="flex items-center gap-2.5">
-            <a href="mailto:soultxcontacto@gmail.com" target="_blank" rel="noopener noreferrer" class="btn-accent flex-1 text-center py-2.5 px-4 rounded-xl font-tech text-xs uppercase tracking-wider">Enviar Correo</a>
-            <button type="button" onclick="copyText('soultxcontacto@gmail.com', 'Correo copiado al portapapeles')" class="py-2.5 px-4 rounded-xl bg-[#151221] hover:bg-[#26213B] border border-[#332B4D] hover:border-accent font-tech text-xs font-bold uppercase tracking-wider text-[#F5F3FA] transition"><svg class="w-3.5 h-3.5 mr-1.5 shrink-0 inline-block align-middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></svg>Copiar</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="text-center text-xs font-tech tracking-wider text-[#A69FC2] pt-10 pb-2">
-      © 2026 Soultx Jirachi · Update 0.5
+    <footer class="text-center text-xs font-tech tracking-wider text-[#A4A8BD] pt-10 pb-2">
+      © 2026 Soultx Jirachi · Update 0.6
     </footer>
   </main>
 
   <!-- MODAL DE AJUSTES -->
   <div id="settingsModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="w-full max-w-sm rounded-2xl bg-[#1C182C] border border-[#332B4D] p-6 shadow-2xl">
+    <div class="w-full max-w-sm rounded-2xl bg-[#141724] border border-[#2C3047] p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-5">
-        <h3 class="font-display text-lg font-bold text-[#F5F3FA]">Ajustes</h3>
-        <button type="button" id="closeSettingsBtn" aria-label="Cerrar ajustes" class="p-1.5 rounded-lg hover:bg-[#151221] text-[#A69FC2] hover:text-[#F5F3FA] transition">✕</button>
+        <h3 class="font-display text-lg font-bold text-[#F6F3F0]">Ajustes</h3>
+        <button type="button" id="closeSettingsBtn" aria-label="Cerrar ajustes" class="p-1.5 rounded-lg hover:bg-[#0E101A] text-[#A4A8BD] hover:text-[#F6F3F0] transition">✕</button>
       </div>
 
       <div class="mb-6">
-        <p class="font-tech text-xs font-bold uppercase tracking-wider text-[#A69FC2] mb-3">Color neón</p>
+        <p class="font-tech text-xs font-bold uppercase tracking-wider text-[#A4A8BD] mb-3">Color neón</p>
         <div class="grid grid-cols-3 gap-2.5">
-          <button type="button" onclick="setTheme('#F5E642', '#FFF25C', 'rgba(245, 230, 66, 0.36)', '#0D0B14', 'Amarillo Neón')" class="p-2.5 rounded-xl bg-[#151221] hover:bg-[#26213B] border border-[#332B4D] flex flex-col items-center gap-1.5 transition">
-            <span class="w-6 h-6 rounded-full bg-[#F5E642]"></span>
-            <span class="text-[11px] font-medium text-[#F5F3FA]">Amarillo</span>
+          <button type="button" onclick="setTheme('#F5E050', '#FFF25C', 'rgba(245, 224, 80, 0.36)', '#06070D', 'Amarillo Neón')" class="p-2.5 rounded-xl bg-[#0E101A] hover:bg-[#1E2233] border border-[#2C3047] flex flex-col items-center gap-1.5 transition">
+            <span class="w-6 h-6 rounded-full bg-[#F5E050]"></span>
+            <span class="text-[11px] font-medium text-[#F6F3F0]">Amarillo</span>
           </button>
-          <button type="button" onclick="setTheme('#4CE8FF', '#85F0FF', 'rgba(76, 232, 255, 0.36)', '#0D0B14', 'Cian Eléctrico')" class="p-2.5 rounded-xl bg-[#151221] hover:bg-[#26213B] border border-[#332B4D] flex flex-col items-center gap-1.5 transition">
-            <span class="w-6 h-6 rounded-full bg-[#4CE8FF]"></span>
-            <span class="text-[11px] font-medium text-[#F5F3FA]">Cian</span>
+          <button type="button" onclick="setTheme('#5CE1E6', '#85F0FF', 'rgba(92, 225, 230, 0.36)', '#06070D', 'Cian Eléctrico')" class="p-2.5 rounded-xl bg-[#0E101A] hover:bg-[#1E2233] border border-[#2C3047] flex flex-col items-center gap-1.5 transition">
+            <span class="w-6 h-6 rounded-full bg-[#5CE1E6]"></span>
+            <span class="text-[11px] font-medium text-[#F6F3F0]">Cian</span>
           </button>
-          <button type="button" onclick="setTheme('#FF4FD8', '#FF85E4', 'rgba(255, 79, 216, 0.38)', '#0D0B14', 'Magenta Neón')" class="p-2.5 rounded-xl bg-[#151221] hover:bg-[#26213B] border border-[#332B4D] flex flex-col items-center gap-1.5 transition">
-            <span class="w-6 h-6 rounded-full bg-[#FF4FD8]"></span>
-            <span class="text-[11px] font-medium text-[#F5F3FA]">Magenta</span>
+          <button type="button" onclick="setTheme('#FF7AC8', '#FF9DD6', 'rgba(255, 122, 200, 0.38)', '#06070D', 'Rosa Neón')" class="p-2.5 rounded-xl bg-[#0E101A] hover:bg-[#1E2233] border border-[#2C3047] flex flex-col items-center gap-1.5 transition">
+            <span class="w-6 h-6 rounded-full bg-[#FF7AC8]"></span>
+            <span class="text-[11px] font-medium text-[#F6F3F0]">Rosa</span>
           </button>
         </div>
       </div>
 
-      <div class="flex items-center justify-between pt-4 border-t border-[#332B4D]">
+      <label class="flex items-center justify-between mb-5 text-sm">Sonidos
+        <input type="checkbox" id="sonidoActivo" checked class="w-5 h-5">
+      </label>
+      <label class="flex items-center justify-between mb-5 text-sm">Tu propio color
+        <input type="color" id="colorLibre" value="#F5E050" class="w-14 h-9 bg-transparent cursor-pointer" oninput="aplicarColor(this.value)">
+      </label>
+      <div class="flex items-center justify-between pt-4 border-t border-[#2C3047]">
         <div>
-          <p class="text-sm font-medium text-[#F5F3FA]">Animaciones</p>
-          <p class="text-xs text-[#A69FC2]">Fondo neón y transiciones</p>
+          <p class="text-sm font-medium text-[#F6F3F0]">Animaciones</p>
+          <p class="text-xs text-[#A4A8BD]">Fondo neón y transiciones</p>
         </div>
         <button type="button" id="toggleAnimBtn" onclick="toggleAnimations()" class="w-12 h-6 rounded-full bg-accent relative transition p-1">
-          <span id="toggleAnimDot" class="block w-4 h-4 rounded-full bg-[#0D0B14] transition-transform translate-x-6"></span>
+          <span id="toggleAnimDot" class="block w-4 h-4 rounded-full bg-[#06070D] transition-transform translate-x-6"></span>
         </button>
       </div>
     </div>
   </div>
 
   <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
-    <div class="dock-bar px-5 py-2.5 rounded-xl border border-accent text-xs sm:text-sm font-medium text-[#F5F3FA] shadow-xl flex items-center gap-2">
+    <div class="dock-bar px-5 py-2.5 rounded-xl border border-accent text-xs sm:text-sm font-medium text-[#F6F3F0] shadow-xl flex items-center gap-2">
       <span class="w-2 h-2 rounded-full bg-accent"></span>
       <span id="toastMessage">Notificación</span>
     </div>
@@ -901,7 +880,7 @@
       const dot = document.getElementById('toggleAnimDot');
       document.body.classList.toggle('no-animations', !animationsEnabled);
       btn.classList.toggle('bg-accent', animationsEnabled);
-      btn.classList.toggle('bg-[#332B4D]', !animationsEnabled);
+      btn.classList.toggle('bg-[#2C3047]', !animationsEnabled);
       dot.classList.toggle('translate-x-6', animationsEnabled);
       showToast(animationsEnabled ? 'Animaciones activadas' : 'Animaciones desactivadas');
     }
@@ -922,6 +901,112 @@
     }
 
     loadFeaturedYouTubeVideo();
+
+    // COLOR PARA TODOS LOS VISITANTES: cambia este valor
+    const COLOR_BASE = '#F5E050';
+    function aplicarColor(hex) {
+      const [r,g,b] = [1,3,5].map(i => parseInt(hex.slice(i, i+2), 16));
+      const s = document.documentElement.style;
+      s.setProperty('--accent-primary', hex);
+      s.setProperty('--accent-hover', hex);
+      s.setProperty('--accent-glow', `rgba(${r},${g},${b},.36)`);
+      s.setProperty('--accent-contrast', (r*299 + g*587 + b*114) / 1000 > 128 ? '#06070D' : '#FFFFFF');
+      document.getElementById('colorLibre').value = hex;
+    }
+    aplicarColor(COLOR_BASE);
+
+    // Guiño
+    const guinoImg = document.getElementById('cabezaB'), normalImg = document.getElementById('cabezaA');
+    function guinar() {
+      guinoImg.classList.remove('opacity-0'); normalImg.classList.add('opacity-0');
+      setTimeout(() => { guinoImg.classList.add('opacity-0'); normalImg.classList.remove('opacity-0'); }, 450);
+    }
+    document.getElementById('mascota').addEventListener('click', guinar);
+    setInterval(() => { if (!document.body.classList.contains('no-animations')) guinar(); }, 4000);
+
+    // Pega aquí el ID de tu reel de YouTube
+    const REEL_ID = 'ix3LXa8LlYQ';
+    if (REEL_ID) document.getElementById('reelBox').innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${REEL_ID}" title="Demo reel" allowfullscreen></iframe>`;
+  </script>
+    <dialog id="condiciones" class="info-caja" aria-label="Condiciones" onclick="if(event.target===this)this.close()">
+    <div class="p-6">
+      <h2 class="font-display text-2xl mb-4">Condiciones</h2>
+      <h3 class="font-bold text-accent mt-3">Tiempo de entrega</h3><p class="text-sm text-[#A4A8BD] leading-relaxed">Depende de la edición que pidas.</p><h3 class="font-bold text-accent mt-3">Revisiones</h3><p class="text-sm text-[#A4A8BD] leading-relaxed">Puedes revisar el proyecto cuando quieras, solo avísame.</p><h3 class="font-bold text-accent mt-3">Pago</h3><p class="text-sm text-[#A4A8BD] leading-relaxed">La mitad se paga al principio. Si prefieres pagar al final, antes tienes que demostrarme que harás el pago.</p>
+      <button type="button" onclick="this.closest('dialog').close()" class="btn-accent w-full py-3 mt-5 rounded-full text-sm uppercase">Entendido</button>
+    </div>
+  </dialog>
+  <dialog id="comoPedir" class="info-caja" aria-label="¿Cómo pedir un video?" onclick="if(event.target===this)this.close()">
+    <div class="p-6">
+      <h2 class="font-display text-2xl mb-4">¿Cómo pedir un video?</h2>
+      <h3 class="font-bold text-accent mt-3">Mándame tu idea</h3><p class="text-sm text-[#A4A8BD] leading-relaxed">Solo escríbeme por una de mis redes o por correo y cuéntame qué video quieres.</p>
+      <button type="button" onclick="this.closest('dialog').close()" class="btn-accent w-full py-3 mt-5 rounded-full text-sm uppercase">Entendido</button>
+    </div>
+  </dialog>
+  <button type="button" id="aviso" aria-live="polite">
+    <span class="aviso-icono" aria-hidden="true">★</span>
+    <span><b>¡Dinámica 2027!</b><small>Edito gratis a 3 personas. Toca para ver.</small></span>
+  </button>
+  <script>
+    // DINÁMICA: pon false para quitar el aviso cuando termine
+    const AVISO_ACTIVO = true;
+    // Escribe aquí la fecha límite, por ejemplo '15 de enero'
+    const FECHA_LIMITE = '';
+    if (FECHA_LIMITE) document.querySelectorAll('.fecha-dinamica').forEach(e => e.textContent = FECHA_LIMITE);
+    { const aviso = document.getElementById('aviso');
+      const ocultar = () => aviso.classList.remove('visible');
+      aviso.onclick = () => { ocultar(); navigateTo('update'); };
+      const sonido = new Audio('./notificacion.mp3');
+      sonido.volume = 0.6;
+      const casilla = document.getElementById('sonidoActivo');
+      try { casilla.checked = localStorage.getItem('sonido') !== 'no'; } catch {}
+      casilla.onchange = () => { try { localStorage.setItem('sonido', casilla.checked ? 'si' : 'no'); } catch {} };
+      let reloj;
+      function mostrar() {
+        // se coloca justo debajo de la barra de secciones
+        const barra = document.querySelector('.dock-bar').getBoundingClientRect();
+        aviso.style.top = Math.max(12, barra.bottom + 12) + 'px';
+        aviso.classList.add('visible');
+        clearTimeout(reloj);
+        reloj = setTimeout(ocultar, 7000);   // dura 7 segundos
+      }
+      function sonar() {
+        if (!casilla.checked) return Promise.resolve();
+        sonido.currentTime = 0;
+        return sonido.play();
+      }
+      // El aviso y su sonido salen juntos. Si el navegador bloquea el audio
+      // al abrir la página, ambos esperan al primer toque.
+      function alTocar(e) {
+        if (e.target.closest('.nav-tab[data-page="update"]')) return document.removeEventListener('click', alTocar);
+        document.removeEventListener('click', alTocar);
+        mostrar();
+        sonar().catch(() => {});
+      }
+      if (AVISO_ACTIVO) setTimeout(() => {
+        sonar().then(mostrar).catch(err => {
+          if (err.name === 'NotAllowedError') document.addEventListener('click', alTocar);
+          else mostrar();
+        });
+      }, 900);
+    }
+  </script>
+  <style>
+    #aviso{position:fixed;z-index:100;top:110px;left:12px;width:min(330px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:12px 14px;text-align:left;border-radius:10px;background:rgba(16,18,29,.96);border:1px solid rgba(255,255,255,.14);color:#F6F3F0;box-shadow:0 10px 30px #000a;transform:translateX(-120%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s}
+    #aviso.visible{transform:none;visibility:visible}
+    #aviso b,#aviso small{display:block}
+    #aviso small{color:#A4A8BD;font-size:12px}
+    .aviso-icono{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--accent-primary);color:#06070D;font-size:20px}
+    body.no-animations #aviso{transition:none}
+  </style>
+  <script>
+    { const clic = new Audio('./boton.mp3');
+      clic.volume = 0.5;
+      document.addEventListener('click', e => {
+        if (!e.target.closest('button, a') || !document.getElementById('sonidoActivo').checked) return;
+        clic.currentTime = 0;
+        clic.play().catch(() => {});
+      }, true);
+    }
   </script>
 </body>
 </html>
